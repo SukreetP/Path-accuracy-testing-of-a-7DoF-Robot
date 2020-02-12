@@ -5,4 +5,4 @@ A generated path needs to be executed by a robot (KUKA LBR iiwa7) and measured b
 
 
 ### robotic_path_testing_project
-Creating an application for testing robotic paths for KUKA LBR iiwa7 - 6CP DE Project.
+Creating an application for testing robotic paths for KUKA LBR iiwa7 - 12CP DE Project.
