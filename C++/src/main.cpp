@@ -77,7 +77,7 @@ simxInt Initial()
 int main() {
     cout << "This is the entry point of the SDIR programming project" << endl;
     SdirCtrl ctrl;
-    float c[6];
+    float c[7];
     simxInt ID = Initial();
     simxUChar* value = new simxUChar;
     simxInt length = -1;
@@ -146,6 +146,7 @@ int main() {
                     c[3] = (*cur_cfg)[3];
                     c[4] = (*cur_cfg)[4];
                     c[5] = (*cur_cfg)[5];
+                    c[6] = (*cur_cfg)[6];
                     simxCallScriptFunction(ID, "KR120_2700_2", sim_scripttype_childscript, "runConfig", 0, NULL, 6, c, 0, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, simx_opmode_oneshot_wait);
                     // synchronize with vrep simulation environment
                     this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -170,6 +171,7 @@ int main() {
 					c[3] = (*cur_cfg)[3];
 					c[4] = (*cur_cfg)[4];
 					c[5] = (*cur_cfg)[5];
+                    c[6] = (*cur_cfg)[6];
 					simxCallScriptFunction(ID, "KR120_2700_2", sim_scripttype_childscript, "runConfig", 0, NULL, 6, c, 0, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, simx_opmode_oneshot_wait);
 					// synchronize with vrep simulation environment
 					this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -194,6 +196,7 @@ int main() {
                     c[3] = (*cur_cfg)[3];
                     c[4] = (*cur_cfg)[4];
                     c[5] = (*cur_cfg)[5];
+                    c[6] = (*cur_cfg)[6];
                     simxCallScriptFunction(ID, "KR120_2700_2", sim_scripttype_childscript, "runConfig", 0, NULL, 6, c, 0, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, simx_opmode_oneshot_wait);
                     // synchronize with vrep simulation environment
                     this_thread::sleep_for(std::chrono::milliseconds(50));

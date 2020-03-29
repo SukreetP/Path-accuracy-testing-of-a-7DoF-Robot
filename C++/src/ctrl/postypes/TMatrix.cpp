@@ -2,7 +2,8 @@
 #include <math.h>
 
 TMatrix::TMatrix(double _one, double _two, double _three, double _four, double _five, double _six, double _seven, double _eight, double _nine, double _ten, double _eleven, double _twelve, double _thirteen, double _fourteen, double _fifteen, double _sixteen) {
-	m_transformation[0][0] = _one;
+
+    m_transformation[0][0] = _one;
 	m_transformation[0][1] = _two;
 	m_transformation[0][2] = _three;
 	m_transformation[0][3] = _four;
@@ -18,6 +19,7 @@ TMatrix::TMatrix(double _one, double _two, double _three, double _four, double _
 	m_transformation[3][1] = _fourteen;
 	m_transformation[3][2] = _fifteen;
 	m_transformation[3][3] = _sixteen;
+
 }
 
 

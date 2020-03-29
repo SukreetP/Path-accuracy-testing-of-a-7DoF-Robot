@@ -1,0 +1,63 @@
+### Forward Kinematics of LBR iiwa7 R800
+
+import  math
+import numpy as np
+
+### DH Parameters
+
+d  = [0, 0.34, 0, 0.40, 0,0.40, 0, 0.126]
+a =  [0,0,0,0,0,0,0,0]
+al = [0, (-math.pi/2),(math.pi/2),(math.pi/2),(-math.pi/2),(-math.pi/2),(math.pi/2),0]
+
+theta = [math.radians(0), math.radians(0) , math.radians(0) ,  math.radians(0) , math.radians(0) ,  math.radians(0), math.radians(0), math.radians(0)]
+count = 0
+i = 0
+M = np.eye(4)
+R = np.eye(4)
+
+def Transformation_matrix(theta, i):
+    m_transformation = np.asarray([[math.cos(theta),(-math.sin(theta))*(math.cos(al[i])),(math.sin(theta))*(math.sin(al[i])), a[i]*(math.cos(theta))],
+                         [math.sin(theta),(math.cos(theta))*math.cos(al[i]),(-math.cos(theta))*math.sin(al[i]),a[i]*math.sin(theta)],
+                         [0, math.sin(al[i]),math.cos(al[i]),d[i]],
+                         [0, 0, 0, 1]])
+
+
+    return m_transformation
+
+
+for i in range(0,7):
+    print(Transformation_matrix(theta[i],i))
+    M = np.dot(M,Transformation_matrix(theta[i],i))
+
+transform = M[0:4,0:4]
+print("Tranformation Matrix Product:")
+print(transform)
+
+
+r11 = (M[[0],[0]])
+r21 = (M[[1],[0]])
+r31 = (M[[2],[0]])
+r32 = (M[[2],[1]])
+r33 = (M[[2],[2]])
+
+##rotation_Matrix=np.array([M[[0],[0]],M[[0],[1]],M[[0],[2]]],[M[[1],[0]],M[[1],[1]],M[[1],[2]]],[M[[2],[0]],M[[2],[1]],M[[2],[2]]])
+##print("rotation matrix :")
+##print(rotation_Matrix)
+
+x = M.item(0,3)
+y = M.item(1,3)
+z = M.item(2,3)
+
+a = np.arctan2(r32,r33)
+b = -np.arcsin(r31)
+c = np.arctan2(r21,r11)
+
+a = math.degrees(a)
+b = math.degrees(b)
+c = math.degrees(c)
+
+
+sixdpos = np.array([x,y,z,a,b,c])
+print("XYZABC")
+print(sixdpos)
+
