@@ -1,6 +1,6 @@
 ### Forward Kinematics of LBR iiwa7 R800
 
-import  math
+import math
 import numpy as np
 
 ### DH Parameters
