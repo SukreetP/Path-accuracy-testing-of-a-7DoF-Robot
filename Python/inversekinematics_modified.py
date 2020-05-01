@@ -261,7 +261,7 @@ print ('Transformation matrix for extracting R03v',Tv03)
 
 
 T34v= Transformation_matrix(theta_4_virtual, 3)   
-print ('Transformation matrix for extracting R34',T34)
+print ('Transformation matrix for extracting R34',T34v)
 
 R34 =T34v[0:3,0:3]   # Extracting rotation matrix from transformation matrix
 print('R34:\n',R34)
