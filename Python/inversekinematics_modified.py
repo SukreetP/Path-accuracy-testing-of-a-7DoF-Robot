@@ -219,10 +219,10 @@ print ('Transformation matrix for extracting R03v',Tv03)
 R03v =Tv03[0:3,0:3]
 print('x is the R03v',R03v)
 
-As = np.dot(k,R03v)  
-Bs = np.dot(-k_squared,R03v)
+As = np.matmul(k,R03v)  
+Bs = np.matmul(-k_squared,R03v)
 k_times_k_transposed = np.matmul(k,k_transposed)
-Cs = np.dot(k_times_k_transposed,R03v)
+Cs = np.matmul(k_times_k_transposed,R03v)
 
 R03 = As* np.sin(shi) + Bs * np.cos(shi) + Cs   # Real rotation matrix
 print('R03',R03)
@@ -232,24 +232,24 @@ GC2 = 1
 a1 = GC2*(As[1, 1]*np.sin(shi) + Bs[1, 1] * np.cos(shi) + Cs[1,1])
 a2 = GC2*(As[0,0]*np.sin(shi) + Bs[0,1]*np.cos(shi) + Cs[0,1])
 theta_1 = np.arctan2(a1,a2)
-print('theta_1:',theta_1)
+print('theta_1:',math.degrees(theta_1))
 
 #Equation 18
 
 b1 = As[2, 1] * np.sin(shi) + Bs[2, 1] * np.cos(shi) + Cs[2, 1]
 b2 = np.arccos(b1)
 theta_2 = GC2 * b2
-print('theta_2:',theta_2)
+print('theta_2:',math.degrees(theta_2))
 # Equation 19
 
 
 c1 = GC2*(-As[2, 2]*np.sin(shi) - Bs[2, 2] * np.cos(shi) - Cs[2,2])
 c2 = GC2*(-As[2,0]*np.sin(shi) - Bs[2,0]*np.cos(shi) - Cs[2,0])
 theta_3 = np.arctan2(c1,c2)
-print('theta_3:',theta_3)
+print('theta_3:',math.degrees(theta_3))
 
 theta_4 =theta_4_virtual
-print('theta_4',theta_4)
+print('theta_4:',math.degrees(theta_4))
 
 # Creating R34
 T0_1 = Transformation_matrix(theta_1_virtual,0) 
@@ -277,19 +277,19 @@ GC6 = 1
 d1 = GC6*(Aw[1, 2]*np.sin(shi) + Bw[1, 2] * np.cos(shi) + Cw[1,2])
 d2 = GC6*(Aw[0,2]*np.sin(shi) + Bw[0,2]*np.cos(shi) + Cw[0,2])
 theta_5 = np.arctan2(d1,d2)
-print('theta_5:',theta_5)
+print('theta_5:',math.degrees(theta_5))
 
 #Equation 23
 e1 = Aw[2, 2] * np.sin(shi) + Bw[2, 2] * np.cos(shi) + Cw[2, 2]
 e2 = np.arccos(e1)
 theta_6 = GC6 * e2
-print('theta_6:',theta_6)
+print('theta_6:',math.degrees(theta_6))
 
 #Eqution 24
 f1 = GC6*(Aw[2,1]*np.sin(shi) + Bw[2,1] * np.cos(shi) - Cw[2,1])
 f2 = GC6*(-Aw[2,0]*np.sin(shi) - Bw[2,0]*np.cos(shi) - Cw[2,0])
 theta_7 = np.arctan2(f1,f2)
-print('theta_7:',theta_7)
+print('theta_7:',math.degrees(theta_7))
 ######Works till here
 
 
