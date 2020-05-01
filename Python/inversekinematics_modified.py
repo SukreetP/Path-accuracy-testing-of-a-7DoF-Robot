@@ -119,7 +119,7 @@ distance_elbow_wrist=0.4
 distance_shoulder_elbow=0.4
 
 ### Function to calculate joint angle 4_virtual
-theta_4_virtual = global_coordinate_4 * (np.arccos(p26_norm_squared-(distance_shoulder_elbow*distance_shoulder_elbow)-(distance_elbow_wrist*distance_elbow_wrist))/(2*distance_elbow_wrist*distance_shoulder_elbow))
+theta_4_virtual = global_coordinate_4 * (np.arccos(p26_norm_squared-(distance_shoulder_elbow*distance_shoulder_elbow)-(distance_elbow_wrist*distance_elbow_wrist)/(2*distance_elbow_wrist*distance_shoulder_elbow)))
 theta_4_virtual_degrees =math.degrees(theta_4_virtual)
 print("Joint angle 4 virtual in degrees:\n",theta_4_virtual_degrees)
 
@@ -158,7 +158,7 @@ print("theta_1_virtual:\n",math.degrees(theta_1_virtual))
 
 ###Equation 6 :Calculation of Θ_2_v and Φ- angle formed between the shoulder-wrist vector(P26)and the shoulder-elbow vector(P24)
 
-angle_phi = np.arccos((distance_shoulder_elbow*distance_shoulder_elbow)+p26_norm_squared-(distance_elbow_wrist*distance_shoulder_elbow)/(2*distance_shoulder_elbow*p26_norm))
+angle_phi = np.arccos(((distance_shoulder_elbow*distance_shoulder_elbow)+p26_norm_squared-(distance_elbow_wrist*distance_shoulder_elbow))/(2*distance_shoulder_elbow*p26_norm))
 print('Angle phi:\n',angle_phi)
 
 ### Equation 7:
