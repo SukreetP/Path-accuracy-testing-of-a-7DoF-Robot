@@ -34,7 +34,7 @@ MatrixXd Tv0_4(4,4);
 
 VectorXd cartesian_coordinate(6);
 
-double psi = M_PI;
+double psi = 1;
 double GC;
 
 void test_print_matrix()
@@ -49,11 +49,12 @@ void test_print_matrix()
 
     std::cout << p0_2 << '\n' << r0_2 << '\n';
 }
+MatrixXd rot_matrix(3,3);
 
 MatrixXd createTmatrix(double theta, double ai, double di) {
 
     MatrixXd test(4,4);
-
+    std::cout << theta << '\t' << ai << '\t' << di << '\n';
     test << cos(theta), -(sin(theta)*cos(ai)), sin(theta)*sin(ai), 0,
             sin(theta), cos(theta)*cos(ai), -(cos(theta)*sin(ai)), 0,
             0, sin(ai), cos(ai), di,
@@ -64,7 +65,7 @@ MatrixXd createTmatrix(double theta, double ai, double di) {
 
 MatrixXd computeTransformationMatrix(VectorXd theta)
 {
-    std::cout << theta;
+    std::cout << theta << '\n';
     T0_1 << createTmatrix(theta[0],al[0],dbs);
     T1_2 << createTmatrix(theta[1],al[1],0);
     T2_3 << createTmatrix(theta[2],al[2],dse);
@@ -74,25 +75,35 @@ MatrixXd computeTransformationMatrix(VectorXd theta)
     T6_7 << createTmatrix(theta[6],al[6],dwf);
 
     T0_7 << T0_1*T1_2*T2_3*T3_4*T4_5*T5_6*T6_7;
-
-    std::cout << T0_7 << '\n';
+    std::cout << "Transformation :" << '\n' << T0_7 << '\n';
 
     MatrixXd R0_7;
     R0_7 = T0_7.block(0,0,3,3);
-    std::cout << R0_7 << '\n';
+
+    std::cout << "Rotation Matrix" << '\n'<< R0_7 << '\n';
 
     VectorXd position(3);
-    position(0) = R0_7(0,3);
-    position(1) = R0_7(1,3);
-    position(2) = R0_7(2,3);
+    position(0) = T0_7(0,3);
+    position(1) = T0_7(1,3);
+    position(2) = T0_7(2,3);
 
     VectorXd orientation(3);
-    orientation(0) = atan2(R0_7(2,1), R0_7(2,2)) * 180 / M_PI;
-    orientation(1) = -asin(R0_7(2,0)) * 180 / M_PI;
-    orientation(2) = atan2(R0_7(1,0), R0_7(0,0)) * 180 / M_PI;
+    orientation(0) = atan2(T0_7(2,1), T0_7(2,2)) * 180 / M_PI;
+    orientation(1) = -asin(T0_7(2,0)) * 180 / M_PI;
+    orientation(2) = atan2(T0_7(1,0), T0_7(0,0)) * 180 / M_PI;
 
-    std::cout << position << '\t' << orientation << '\n';
+    std::cout << "Position : " << '\n' << position << '\n' << "Orientation : " << '\n' << orientation << '\n';
 
+
+    double a{orientation(0)*M_PI/180};
+    double b{orientation(1)*M_PI/180};
+    double c{orientation(2)*M_PI/180};
+    rot_matrix <<  cos(b)*cos(c), sin(a)*sin(b)*cos(c) - cos(a)*sin(c), cos(a)*sin(b)*cos(c) + sin(a)*sin(c),
+            cos(b)*sin(c), sin(a)*sin(b)*sin(c) + cos(a)*cos(c), cos(a)*sin(b)*sin(c) - sin(a)*cos(c),
+            -sin(b), sin(a)*cos(b), cos(a)*cos(b);
+    // r0077 << euler2HomogeneousMatrix(orientation(0),orientation(1),orientation(2));
+
+    std::cout << "Rotation_matrix from euler \n" << rot_matrix << '\n';
 
     Eigen::Vector3d p0_2, p2_4, p4_6, p6_7, p2_6, p0_7;
     Eigen::RowVector3d r0_2;
@@ -103,11 +114,11 @@ MatrixXd computeTransformationMatrix(VectorXd theta)
     p6_7 << 0, 0, dwf;
     p0_7 = T0_7.block(0,3,3,1);
 
-    std::cout << p0_7 << '\n';
+    std::cout << "Position : P0_7 \n" << p0_7 << '\n' << "P0_2  \n" << p0_2 << '\n' << "rot_matrix*p6_7 \n" <<rot_matrix*p6_7 << '\n';
 
-    p2_6 = p0_7-p0_2-(R0_7*p6_7);
+    p2_6 = p0_7-p0_2-(rot_matrix*p6_7);
 
-    //std::cout << p2_6 << '\n';
+    std::cout << " p2_6 : \n"<< p2_6 << '\n' << p2_6.norm() << '\n';
 
     // declaration for virtual joint angles
     double th_v1,th_v2,th_v3,th_v4;
@@ -115,10 +126,10 @@ MatrixXd computeTransformationMatrix(VectorXd theta)
     th_v4 = 1* acos(pow(p2_6.norm(),2)-pow(dse,2)-pow(dew,2)/(2*dse*dew));
 
     std::cout << "θv4 values in degree "<< th_v4 * 180/M_PI << '\n';
-
-    //std::cout << T0_1 <<'\n';
+    std::cout << "θv4 values in radian "<< th_v4 << '\n';
+    std::cout << "T0_1" << T0_1 <<'\n';
     Eigen::Vector3d R0_1_z = T0_1.block(0,2,3,1);
-    //std::cout << R0_1_z << '\n';
+    std::cout << "R0_1_z" << R0_1_z << '\n';
 
     // Computing Theta 1 of virtual robot arm
     if (((p2_6.cross(R0_1_z)).norm()) > 0)
@@ -126,14 +137,16 @@ MatrixXd computeTransformationMatrix(VectorXd theta)
     else if (((p2_6.cross(R0_1_z)).norm()) == 0)
         th_v1 = 0;
     std::cout << "θv1 values in degree "<< th_v1 * 180/M_PI << '\n';
+    std::cout << "θv1 values in radian "<< th_v1 << '\n';
 
     // Computing Theta 2 of virtual robot
-
     double phi = acos(((pow(dse,2)+pow(p2_6.norm(),2)-pow(dew,2))/(dse *2*p2_6.norm())));
     std::cout << "φ values in degree "<< phi * 180/M_PI << '\n';
+    std::cout << "φ values in radian "<< phi << '\n' << pow(p2_6(0),2) << '\n' << sqrt(pow(p2_6(0),2)+pow(p2_6(1),2)) << '\n';
 
-    th_v2 = atan2(sqrt(pow(p2_6(0),2)+pow(p2_6(1),2)),p2_6(0)) + 1*phi;
+    th_v2 = atan2(sqrt(pow(p2_6(0),2)+pow(p2_6(1),2)),p2_6(2)) + 1*phi;
     std::cout << "θv2 values in degree "<< th_v2 * 180/M_PI << '\n';
+    std::cout << "θv2 values in radian "<< th_v2  << '\n';
 
     // Compute the
     MatrixXd Tv0_1(4,4);
@@ -160,22 +173,22 @@ MatrixXd computeTransformationMatrix(VectorXd theta)
                     p2_6.normalized()(2), 0, -p2_6.normalized()(0),
                     -p2_6.normalized()(1), -p2_6.normalized()(0), 0;
 
+    std::cout << "p2_6_unit_skew \n" << p2_6_unit_skew << '\n';
     R0_psi = I3.setIdentity() + sin(psi)*p2_6_unit_skew + (1-cos(psi))*(p2_6_unit_skew*p2_6_unit_skew) ;
-    std::cout << R0_psi<< '\n';
+    std::cout << "R0_psi" <<R0_psi<< '\n';
 
-    std::cout << R0_psi.inverse() * R0_3 << '\n';
-    std::cout << R0_3* R0_psi.inverse() << '\n';
 
     MatrixXd Tv0_3 = Tv0_1*Tv1_2*Tv2_3;
     Rv0_3 = Tv0_3.block(0,0,3,3);
+    std::cout << "Rv0_3" <<  Rv0_3 <<  '\n';
     MatrixXd As, Bs, Cs;
     As = p2_6_unit_skew * Rv0_3;
-    Bs = -(p2_6_unit_skew * p2_6_unit_skew)*Rv0_3;
+    Bs = (-(p2_6_unit_skew * p2_6_unit_skew))*Rv0_3;
     Cs = p2_6_unit_skew*p2_6_unit_skew.transpose()*Rv0_3;
-    std::cout << As << '\n' << Bs << '\n' << Cs << '\n';
+    std::cout << "As "<< As << '\n' << "Bs" << Bs << '\n' << "Cs" <<  Cs << '\n';
 
     R0_3 = (p2_6_unit_skew * Rv0_3)*sin(psi) + (-(p2_6_unit_skew * p2_6_unit_skew)*Rv0_3)*cos(psi) + p2_6_unit_skew*p2_6_unit_skew.transpose()*Rv0_3;
-
+    std::cout << "R0_3 : " << R0_3 << '\n';
     double th_1,th_2, th_3, th_4;
     double GC2 = 1;
     th_1 = atan2(GC2*(As(1, 1)*sin(psi) + Bs(1, 1) * cos(psi) + Cs(1,1)), GC2*(As(0,1)*sin(psi) + Bs(0,1)*cos(psi) + Cs(0,1)));
@@ -195,7 +208,7 @@ MatrixXd computeTransformationMatrix(VectorXd theta)
     th_6 = GC6*acos( Aw(2,2)*sin(psi) + Bw(2,2)*cos(psi) + Cw(2,2));
     th_7 = atan2(GC6*(Aw(2,1)*sin(psi) + Bw(2,1) *cos(psi) + Cw(2,1)) , GC6*(-Aw(2,0)*sin(psi) - Bw(2,0)*cos(psi) - Cw(2,0)));
 
-    std::cout << th_1 << '\n' << th_2 << '\n' << th_3 << '\n' << th_4 << '\n' << th_6 << '\n' <<th_7 << '\n';
+    std::cout << th_1* 180/M_PI << '\t' << th_2*180/M_PI << '\t' << th_3*180/M_PI << '\t' << th_4*180/M_PI << '\t' << th_6*180/M_PI << '\t' <<th_7*180/M_PI << '\n';
 
 
     /*
