@@ -326,6 +326,7 @@ def jointPositionAsArmAngle(shi,i):
 
     return theta_shi
 # Equation (30)
+GC_k=1
 At = GC_k*(Cn*Bd-Bn*Cd)
 Bt = GC_k*(An*Cd-Cn*Ad)
 Ct = GC_k*(An*Bd-Bn*Ad)
@@ -346,7 +347,13 @@ def stationaryPointCondition(At,Bt,Ct):
     elif stationaryPoint_condition == 0:
         Condition = 'Indeterminate joint angle'
     return Condition
+# def stationaryPointCondition(At,Bt,Ct):
+#     if stationaryPoint_condition>0:
+#         print('With Stationary Points')
+#     elif stationaryPoint_condition <0:
+#         print('Without Stationary Points')
+#     elif stationaryPoint_condition == 0:
+#         print('Indeterminate joint angle')
+#     return
 
-
-
-
+print(stationaryPoint_condition)
