@@ -313,7 +313,7 @@ def jointPositionAsArmAngle(shi,i):
     for i in range(0,8):
       if (i % 2 != 0):
          g1 = GC_k*(An*np.sin(shi) + Bn * np.cos(shi) + Cn)    #GC_k has 1 or -1 value depending on value of Joint
-         g2 = GC_k*(Ad*np.sin(shi) + Bd*np.cos(shi) + Cd)
+         g2 = GC_k*(Ad*np.sin(shi) + Bd*np.cos(shi) + Cd)       # NOTE: K=2 for i=1,2,3 and K= 6 for i=5,6,7
          theta_shi = np.arctan2(g1,g2)
 
       elif((i% 2 == 0) and (i!=4)):
