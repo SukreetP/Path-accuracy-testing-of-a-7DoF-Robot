@@ -334,7 +334,7 @@ Ct = GC_k*(An*Bd-Bn*Ad)
 #     stationaryPoint = 2 * np.arctan2(num/den)
 #     return stationaryPoint
 
-stationaryPoint_condition = At*At+Bt*Bt+Ct*Ct
+stationaryPoint_condition = At*At+Bt*Bt-Ct*Ct
 if(stationaryPoint_condition>0):
     Print('With stationary Points')
 elif(stationaryPoint_condition<0):
