@@ -290,8 +290,38 @@ f1 = GC6*(Aw[2,1]*np.sin(shi) + Bw[2,1] * np.cos(shi) - Cw[2,1])
 f2 = GC6*(-Aw[2,0]*np.sin(shi) - Bw[2,0]*np.cos(shi) - Cw[2,0])
 theta_7 = np.arctan2(f1,f2)
 print('theta_7:',math.degrees(theta_7))
-######Works till here
 
+'''Joint Limits and Singularities'''
+# TODO : Define GC_K
+#theta as function of shi...Equation (26) and (27)
+
+# An,Bn and Cn are signed input of first parameter of atan2 in Equation 17,19 and 22
+An = np.sign(a1)
+Bn = np.sign(c1)
+Cn = np.sign(d1)
+
+# Ad,Bd and Cd are signed input of first parameter in Equation 17,19 and 22
+Ad = np.sign(a2)
+Bd = np.sign(c2)
+Cd = np.sign(d2)
+
+#a,b,c are signed coefficients of acos
+a = np.sign(b1)
+b= 0   # NOT SURE..Taking it as zero as it corresponds to theta_4
+c = np.sign(e1)
+def jointPositionAsArmAngle(shi,i):
+    for i in range(0,7):
+      if (i % 2 != 0):
+         g1 = GC_k*(An*np.sin(shi) + Bn * np.cos(shi) + Cn)    #GC_k has 1 or -1 value depending on value of Joint
+         g2 = GC_k*(Ad*np.sin(shi) + Bd*np.cos(shi) + Cd)
+         theta_shi = np.arctan2(g1,g2)
+
+      elif((i% 2 == 0) and (i!=4)):
+          h1 = a * np.sin(shi) + b * np.cos(shi) + c
+          h2 = np.arccos(h1)
+          theta_shi = GC_k * h2
+
+    return theta_shi
 
 
 
