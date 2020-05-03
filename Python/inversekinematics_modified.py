@@ -2,6 +2,7 @@
 import math
 import numpy as np
 from numpy import linalg as LA
+import uncertainties
 from uncertainties import ufloat
 
 ## Direct Kinematics
