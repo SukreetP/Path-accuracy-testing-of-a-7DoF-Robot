@@ -2,7 +2,8 @@
 import math
 import numpy as np
 from numpy import linalg as LA
-
+import uncertainties
+from uncertainties import ufloat
 
 
 ## Direct Kinematics
@@ -332,6 +333,12 @@ Ct = GC_k*(An*Bd-Bn*Ad)
 stationaryPoint_condition = At*At+Bt*Bt-Ct*Ct
 
 def stationaryPoint(At,Bt,Ct):
+    num = ufloat(At,math.sqrt(At*At+Bt*Bt+Ct*Ct))
+    den = Bt-Ct
+    stationaryPoint = 2 * np.arctan2(num/den)
+    return stationaryPoint
+
+def stationaryPointCondition(At,Bt,Ct):
     if stationaryPoint_condition>0:
         Condition = 'With Stationary Points'
     elif stationaryPoint_condition <0:
