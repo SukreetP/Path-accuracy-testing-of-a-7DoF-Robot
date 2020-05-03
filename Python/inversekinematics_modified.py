@@ -3,6 +3,8 @@ import math
 import numpy as np
 from numpy import linalg as LA
 
+
+
 ## Direct Kinematics
 ### DH Parameters
 
