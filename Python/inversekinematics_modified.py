@@ -310,7 +310,7 @@ a = np.sign(b1)
 b= 0   # NOT SURE..Taking it as zero as it corresponds to theta_4
 c = np.sign(e1)
 def jointPositionAsArmAngle(shi,i):
-    for i in range(0,7):
+    for i in range(0,8):
       if (i % 2 != 0):
          g1 = GC_k*(An*np.sin(shi) + Bn * np.cos(shi) + Cn)    #GC_k has 1 or -1 value depending on value of Joint
          g2 = GC_k*(Ad*np.sin(shi) + Bd*np.cos(shi) + Cd)
