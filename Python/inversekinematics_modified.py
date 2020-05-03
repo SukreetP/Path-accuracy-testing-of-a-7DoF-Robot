@@ -2,6 +2,7 @@
 import math
 import numpy as np
 from numpy import linalg as LA
+from uncertainties import ufloat
 
 ## Direct Kinematics
 ### DH Parameters
@@ -323,6 +324,23 @@ def jointPositionAsArmAngle(shi,i):
 
     return theta_shi
 
+At = GC_k*(Cn*Bd-Bn*Cd)
+Bt = GC_k*(An*Cd-Cn*Ad)
+Ct = GC_k*(An*Bd-Bn*Ad)
+
+# def stationaryPoint(At,Bt,Ct):
+#     num = ufloat(At,math.sqrt(At*At+Bt*Bt+Ct*Ct))
+#     den = Bt-Ct
+#     stationaryPoint = 2 * np.arctan2(num/den)
+#     return stationaryPoint
+
+stationaryPoint_condition = At*At+Bt*Bt+Ct*Ct
+if(stationaryPoint_condition>0):
+    Print('With stationary Points')
+elif(stationaryPoint_condition<0):
+    print('Without Stationary Points')
+elif(stationaryPoint_condition==0):
+    print('Indeterminant joint angle')
 
 
 
