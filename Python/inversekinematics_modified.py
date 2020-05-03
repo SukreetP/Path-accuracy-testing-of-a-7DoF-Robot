@@ -337,7 +337,7 @@ def stationaryPoint(At,Bt,Ct):
     elif stationaryPoint_condition <0:
         Condition = 'Without Stationary Points'
     elif stationaryPoint_condition == 0:
-        Condition = 'C'
+        Condition = 'Indeterminate joint angle'
     return Condition
 
 
