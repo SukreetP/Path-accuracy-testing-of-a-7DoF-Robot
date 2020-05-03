@@ -11,10 +11,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ad2e41a9-fe75-4c01-bd58-75bda3a74ef9" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Python/inversekinematics_modified.py" beforeDir="false" afterPath="$PROJECT_DIR$/Python/inversekinematics_modified.py" afterDir="false" />
-    </list>
+    <list default="true" id="ad2e41a9-fe75-4c01-bd58-75bda3a74ef9" name="Default Changelist" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -137,7 +134,14 @@
       <option name="project" value="LOCAL" />
       <updated>1588528922937</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="@Cecilben &#10;&#10;Created defination for equation (26) and (27)&#10;&#10;PROBLEM:1. Till now we were giving value of GC_k as 1 everywhere. We need to define it as in equation(2). It seems to be defined for joints 2,4 and 6. But not for 1,3,5,7&#10;2. For An,Bn,Cn, Ad,Bd, Cd and a,b,c, footnote makes not exact sense. I have taken b = 0 corresponding to Theta_4.&#10;3. K = 2 for joints 1,2 and 3 and k=6 for 5,6,7">
+      <created>1588529833190</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1588529833190</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -171,30 +175,30 @@
       <screen x="0" y="27" width="1920" height="988" />
     </state>
     <state x="622" y="110" width="666" height="819" key="#inversekinematics_modified/0.27.1920.988@0.27.1920.988" timestamp="1588523722150" />
-    <state x="814" y="88" width="912" height="904" key="CommitChangelistDialog2" timestamp="1588528922823">
+    <state x="814" y="88" width="912" height="904" key="CommitChangelistDialog2" timestamp="1588529833069">
       <screen x="0" y="27" width="1920" height="988" />
     </state>
-    <state x="814" y="88" width="912" height="904" key="CommitChangelistDialog2/0.27.1920.988@0.27.1920.988" timestamp="1588528922823" />
+    <state x="814" y="88" width="912" height="904" key="CommitChangelistDialog2/0.27.1920.988@0.27.1920.988" timestamp="1588529833069" />
     <state x="503" y="175" key="EnvironmentVariablesDialog" timestamp="1586506554717" />
     <state x="503" y="175" key="EnvironmentVariablesDialog/0.0.1536.824@0.0.1536.824" timestamp="1586506554717" />
     <state x="549" y="168" key="FileChooserDialogImpl" timestamp="1586506554717" />
     <state x="549" y="168" key="FileChooserDialogImpl/0.0.1536.824@0.0.1536.824" timestamp="1586506554717" />
-    <state width="1897" height="320" key="GridCell.Tab.0.bottom" timestamp="1588528862162">
+    <state width="1897" height="320" key="GridCell.Tab.0.bottom" timestamp="1588529991561">
       <screen x="0" y="27" width="1920" height="988" />
     </state>
-    <state width="1897" height="320" key="GridCell.Tab.0.bottom/0.27.1920.988@0.27.1920.988" timestamp="1588528862162" />
-    <state width="1897" height="320" key="GridCell.Tab.0.center" timestamp="1588528862161">
+    <state width="1897" height="320" key="GridCell.Tab.0.bottom/0.27.1920.988@0.27.1920.988" timestamp="1588529991561" />
+    <state width="1897" height="320" key="GridCell.Tab.0.center" timestamp="1588529991561">
       <screen x="0" y="27" width="1920" height="988" />
     </state>
-    <state width="1897" height="320" key="GridCell.Tab.0.center/0.27.1920.988@0.27.1920.988" timestamp="1588528862161" />
-    <state width="1897" height="320" key="GridCell.Tab.0.left" timestamp="1588528862161">
+    <state width="1897" height="320" key="GridCell.Tab.0.center/0.27.1920.988@0.27.1920.988" timestamp="1588529991561" />
+    <state width="1897" height="320" key="GridCell.Tab.0.left" timestamp="1588529991560">
       <screen x="0" y="27" width="1920" height="988" />
     </state>
-    <state width="1897" height="320" key="GridCell.Tab.0.left/0.27.1920.988@0.27.1920.988" timestamp="1588528862161" />
-    <state width="1897" height="320" key="GridCell.Tab.0.right" timestamp="1588528862161">
+    <state width="1897" height="320" key="GridCell.Tab.0.left/0.27.1920.988@0.27.1920.988" timestamp="1588529991560" />
+    <state width="1897" height="320" key="GridCell.Tab.0.right" timestamp="1588529991561">
       <screen x="0" y="27" width="1920" height="988" />
     </state>
-    <state width="1897" height="320" key="GridCell.Tab.0.right/0.27.1920.988@0.27.1920.988" timestamp="1588528862161" />
+    <state width="1897" height="320" key="GridCell.Tab.0.right/0.27.1920.988@0.27.1920.988" timestamp="1588529991561" />
     <state x="160" y="117" width="1303" height="707" key="SettingsEditor" timestamp="1586506554717" />
     <state x="160" y="117" width="1303" height="707" key="SettingsEditor/0.0.1536.824@0.0.1536.824" timestamp="1586506554717" />
     <state x="465" y="238" key="com.intellij.ide.util.TipDialog" timestamp="1586506600043">
