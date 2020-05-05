@@ -357,3 +357,9 @@ def stationaryPointCondition(At,Bt,Ct):
 #     return
 
 print(stationaryPoint_condition)
+'''Condition with indeterminate joint angle implies singularity'''
+shi_singular_ = At/Bt-Ct
+shi_singular = np.arctan2(shi_singular_)  # AS PER FORMULA IN PDF
+'''Avoiding singularity is done by avoiding interval containing singular arm angle i.e. [shi_singular - delta, shi_singular +delta....
+Delta value is either constant or variable depending on tolerance threshold'''
+
