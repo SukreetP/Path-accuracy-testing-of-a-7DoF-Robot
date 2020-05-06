@@ -193,7 +193,7 @@ a1 = p26_hat[0]
 print('a1',a1)
 b1 = p26_hat[1]
 print(b1)
-c1 = p26[2]
+c1 = p26_hat[2]
 print(c1)
 '''
  K is alias for p26_hat_cross. Refer to defination of skew-symettric matrix for better understanding
