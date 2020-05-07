@@ -269,9 +269,10 @@ R34 =T34v[0:3,0:3]   # Extracting rotation matrix from transformation matrix
 print('R34:\n',R34)
 
 # # Equation 20
-Aw = R34.T* As.T * r07    # # Aw = np.transpose(R34)* np.transpose(As) * r07
-Bw = R34.T* Bs.T * r07
-Cw = R34.T* Cs.T * r07
+Aw = np.matmul(np.matmul(R34.T,As.T),r07)    # # Aw = np.transpose(R34)* np.transpose(As) * r07
+Bw = np.matmul(np.matmul(R34.T,Bs.T),r07)
+Cw = np.matmul(np.matmul(R34.T,Cs.T),r07)
+
 
 
 GC6 = 1
