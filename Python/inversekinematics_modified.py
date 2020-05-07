@@ -289,7 +289,7 @@ theta_6 = GC6 * e2
 print('theta_6:',math.degrees(theta_6))
 
 #Eqution 24
-f1 = GC6*(Aw[2,1]*np.sin(shi) + Bw[2,1] * np.cos(shi) - Cw[2,1])
+f1 = GC6*(Aw[2,1]*np.sin(shi) + Bw[2,1] * np.cos(shi) + Cw[2,1])
 f2 = GC6*(-Aw[2,0]*np.sin(shi) - Bw[2,0]*np.cos(shi) - Cw[2,0])
 theta_7 = np.arctan2(f1,f2)
 print('theta_7:',math.degrees(theta_7))
