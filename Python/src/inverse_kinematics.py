@@ -2,11 +2,8 @@
 import math
 import numpy as np
 from numpy import linalg as LA
-#from uncertainties import ufloat
-
-
 ## Direct Kinematics
-### DH Parameters
+#### DH Parameters
 
 # distances
 d  = [ 0.34, 0, 0.40, 0,0.40, 0, 0.126]
@@ -30,18 +27,9 @@ def Transformation_matrix(theta, i):
 
     return m_transformation
 
-def Transformation_matrix_virtual(theta_virtual, i):
-    m_transformation = np.asarray([[math.cos(theta_virtual),(-math.sin(theta_virtual))*(math.cos(al[i])),(math.sin(theta_virtual))*(math.sin(al[i])), a[i]*(math.cos(theta_virtual))],
-                         [math.sin(theta_virtual),(math.cos(theta_virtual))*math.cos(al[i]),(-math.cos(theta_virtual))*math.sin(al[i]),a[i]*math.sin(theta_virtual)],
-                         [0, math.sin(al[i]),math.cos(al[i]),d[i]],
-                         [0, 0, 0, 1]])
-
-
-    return m_transformation
-
-for i in range(0,7):
-    print(Transformation_matrix_virtual(theta[i],i))
-    M = np.dot(M,Transformation_matrix_virtual(theta[i],i))
+for i in range(0,len(theta)):
+    print(Transformation_matrix(theta[i],i))
+    M = np.dot(M,Transformation_matrix(theta[i],i))
 
 transform = M[0:4,0:4]
 print("Tranformation Matrix Product virtual:\n",transform)
@@ -229,39 +217,6 @@ Cs = np.matmul(k_times_k_transposed,R03v)
 R03 = As* np.sin(shi) + Bs * np.cos(shi) + Cs   # Real rotation matrix
 print('R03',R03)
 
-GC2 = 1
-#Equation 17
-a1 = GC2*(As[1, 1]*np.sin(shi) + Bs[1, 1] * np.cos(shi) + Cs[1,1])
-a2 = GC2*(As[0,0]*np.sin(shi) + Bs[0,1]*np.cos(shi) + Cs[0,1])
-theta_1 = np.arctan2(a1,a2)
-print('theta_1:',math.degrees(theta_1))
-
-#Equation 18
-
-b1 = As[2, 1] * np.sin(shi) + Bs[2, 1] * np.cos(shi) + Cs[2, 1]
-b2 = np.arccos(b1)
-theta_2 = GC2 * b2
-print('theta_2:',math.degrees(theta_2))
-# Equation 19
-
-
-c1 = GC2*(-As[2, 2]*np.sin(shi) - Bs[2, 2] * np.cos(shi) - Cs[2,2])
-c2 = GC2*(-As[2,0]*np.sin(shi) - Bs[2,0]*np.cos(shi) - Cs[2,0])
-theta_3 = np.arctan2(c1,c2)
-print('theta_3:',math.degrees(theta_3))
-
-theta_4 =theta_4_virtual
-print('theta_4:',math.degrees(theta_4))
-
-# Creating R34
-T0_1 = Transformation_matrix(theta_1_virtual,0) 
-T1_2 = Transformation_matrix(theta_2_virtual,1)
-Tv2_3 = Transformation_matrix(theta_3_virtual_degress,2)
-Tv02 = np.matmul(Tv0_1,Tv1_2)
-Tv03 = np.matmul(Tv02,Tv2_3)
-print ('Transformation matrix for extracting R03v',Tv03)
-
-
 T34v= Transformation_matrix(theta_4_virtual, 3)   
 print ('Transformation matrix for extracting R34',T34v)
 
@@ -272,97 +227,6 @@ print('R34:\n',R34)
 Aw = np.matmul(np.matmul(R34.T,As.T),r07)    # # Aw = np.transpose(R34)* np.transpose(As) * r07
 Bw = np.matmul(np.matmul(R34.T,Bs.T),r07)
 Cw = np.matmul(np.matmul(R34.T,Cs.T),r07)
-
-
-
-GC6 = 1
-#Equation 22
-d1 = GC6*(Aw[1, 2]*np.sin(shi) + Bw[1, 2] * np.cos(shi) + Cw[1,2])
-d2 = GC6*(Aw[0,2]*np.sin(shi) + Bw[0,2]*np.cos(shi) + Cw[0,2])
-theta_5 = np.arctan2(d1,d2)
-print('theta_5:',math.degrees(theta_5))
-
-#Equation 23
-e1 = Aw[2, 2] * np.sin(shi) + Bw[2, 2] * np.cos(shi) + Cw[2, 2]
-e2 = np.arccos(e1)
-theta_6 = GC6 * e2
-print('theta_6:',math.degrees(theta_6))
-
-#Eqution 24
-f1 = GC6*(Aw[2,1]*np.sin(shi) + Bw[2,1] * np.cos(shi) + Cw[2,1])
-f2 = GC6*(-Aw[2,0]*np.sin(shi) - Bw[2,0]*np.cos(shi) - Cw[2,0])
-theta_7 = np.arctan2(f1,f2)
-print('theta_7:',math.degrees(theta_7))
-
-'''Joint Limits and Singularities'''
-# TODO : Define GC_K
-#theta as function of shi...Equation (26) and (27)
-
-# An,Bn and Cn are signed input of first parameter of atan2 in Equation 17,19 and 22
-An = np.sign(a1)
-Bn = np.sign(c1)
-Cn = np.sign(d1)
-
-# Ad,Bd and Cd are signed input of first parameter in Equation 17,19 and 22
-Ad = np.sign(a2)
-Bd = np.sign(c2)
-Cd = np.sign(d2)
-
-#a,b,c are signed coefficients of acos
-a = np.sign(b1)
-b= 0   # NOT SURE..Taking it as zero as it corresponds to theta_4
-c = np.sign(e1)
-def jointPositionAsArmAngle(shi):
-    for i in range(7):
-      if (i % 2 != 0):
-         g1 = GC_k*(An*np.sin(shi) + Bn * np.cos(shi) + Cn)    #GC_k has 1 or -1 value depending on value of Joint
-         g2 = GC_k*(Ad*np.sin(shi) + Bd*np.cos(shi) + Cd)       # NOTE: K=2 for i=1,2,3 and K= 6 for i=5,6,7
-         theta_shi = np.arctan2(g1,g2)
-
-      elif((i% 2 == 0) and (i!=4)):
-          h1 = a * np.sin(shi) + b * np.cos(shi) + c
-          h2 = np.arccos(h1)
-          theta_shi = GC_k * h2
-
-    return theta_shi
-# Equation (30)
-GC_k=1
-At = GC_k*(Cn*Bd-Bn*Cd)
-Bt = GC_k*(An*Cd-Cn*Ad)
-Ct = GC_k*(An*Bd-Bn*Ad)
-
-stationaryPoint_condition = At*At+Bt*Bt-Ct*Ct
-
-def stationaryPoint(At,Bt,Ct):
-    num = ufloat(At,math.sqrt(At*At+Bt*Bt+Ct*Ct))
-    den = Bt-Ct
-    stationaryPoint = 2 * np.arctan2(num/den)
-    return stationaryPoint
-
-def stationaryPointCondition(At,Bt,Ct):
-    if stationaryPoint_condition>0:
-        Condition = 'With Stationary Points'
-    elif stationaryPoint_condition <0:
-        Condition = 'Without Stationary Points'
-    elif stationaryPoint_condition == 0:
-        Condition = 'Indeterminate joint angle'
-    return Condition
-# def stationaryPointCondition(At,Bt,Ct):
-#     if stationaryPoint_condition>0:
-#         print('With Stationary Points')
-#     elif stationaryPoint_condition <0:
-#         print('Without Stationary Points')
-#     elif stationaryPoint_condition == 0:
-#         print('Indeterminate joint angle')
-#     return
-
-print(stationaryPoint_condition)
-'''Condition with indeterminate joint angle implies singularity'''
-shi_singular_ = At/Bt-Ct
-shi_singular = np.arctan2(shi_singular_)  # AS PER FORMULA IN PDF
-'''Avoiding singularity is done by avoiding interval containing singular arm angle i.e. [shi_singular - delta, shi_singular +delta....
-Delta value is either constant or variable depending on tolerance threshold'''
-
 
 def inv_theta(shi):
     GC2 = 1
@@ -410,9 +274,11 @@ An = [[As[1, 1], -As[2, 2], Aw[1, 2], Aw[2, 1]]]
 Cd = [[Cs[0, 1], -Cs[2, 0], Cw[0, 2], -Cw[2, 0]]]
 Bd = [[Bs[0, 1], -Bs[2, 0], Bw[0, 2], -Bw[2, 0]]]
 Ad = [[As[0, 1], -As[2, 0], Aw[0, 2], -Aw[2, 0]]]
+at = []
+bt =[]
+ct = []
 
-
-def phi(theta_limits,i):
+def psi(theta_limits,i):
     ap = GC_2*((cd[i]-bd[i])*np.tan(theta_limits)+(bn[i]-cn[i]))
     bp = 2*GC_2*(ad[i]*(np.tan(theta_limits))- an[i])
     cp = GC_2*((bd[i]+cd[i])* (np.tan(theta_limits))-(bn[i]+cn[i]))
@@ -440,7 +306,11 @@ def pivotJoints(an, bn, cn, ad, bd, cd):
         elif jlimit_jsingularity < 0:
             print("Without Stationary Joints")
         # Determine phi value based on joint limits
-        phi(Ulimit,i)
-        phi(Llimit,i)
+        psi(Ulimit,i)
+        psi(Llimit,i)
+
+inv_theta(shi)
+
+
 
 
