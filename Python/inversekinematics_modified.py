@@ -397,7 +397,7 @@ def inv_theta(shi):
     print('theta_6:', theta_6 * 180 / math.pi)
 
     # Eqution 24
-    f1 = GC6 * (Aw[2, 1] * np.sin(shi) + Bw[2, 1] * np.cos(shi) - Cw[2, 1])
+    f1 = GC6 * (Aw[2, 1] * np.sin(shi) + Bw[2, 1] * np.cos(shi) + Cw[2, 1])
     f2 = GC6 * (-Aw[2, 0] * np.sin(shi) - Bw[2, 0] * np.cos(shi) - Cw[2, 0])
     theta_7 = np.arctan2(f1, f2)
     print('theta_7:', theta_7 * 180 / math.pi)
