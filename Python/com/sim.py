@@ -3,6 +3,7 @@ import struct
 import sys
 import os
 import ctypes as ct
+from com.simConst import *
 
 #load library
 libsimx = None

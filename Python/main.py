@@ -3,7 +3,7 @@ import sys
 import time
 
 from com import sim
-from src import inverse_kinematics
+#from src import inverse_kinematics
 
 sim.simxFinish(-1) # just in case, close all opened connections
 
@@ -45,16 +45,18 @@ for j in range(7):
 targetAngles1=[90,90,170,-90,90,90,0]   #angles for target position 1
 targetAngles2=[-90,90,180,-90,90,90,0]  #angles for target position 2
 targetAngles3=[0,0,0,0,0,0,0]           #angles for target position 3
-
+targetAngles4=[0,0,0,50,20,0.90]
 targetPositions1=json.dumps(targetAngles1) #converts the angle arrays into strings 
 targetPositions2=json.dumps(targetAngles2)
 targetPositions3=json.dumps(targetAngles3)
+targetPositions4=json.dumps(targetAngles4)
 
 
 #below code sends the strings as signals to coppeliasim
 returnErrorSetString1= sim.simxSetStringSignal(clientID, 'targetPositions1', targetPositions1, sim.simx_opmode_oneshot)
 returnErrorSetString2= sim.simxSetStringSignal(clientID, 'targetPositions2', targetPositions2, sim.simx_opmode_oneshot)
 returnErrorSetString3= sim.simxSetStringSignal(clientID, 'targetPositions3', targetPositions3, sim.simx_opmode_oneshot)
+returnErrorSetString3= sim.simxSetStringSignal(clientID, 'targetPositions4', targetPositions3, sim.simx_opmode_oneshot)
 
 
 startTime=time.time() #to start tracking time for the while loop

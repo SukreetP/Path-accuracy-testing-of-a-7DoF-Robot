@@ -278,7 +278,7 @@ at = []
 bt =[]
 ct = []
 
-def psi(theta_limits,i):
+def psi(theta_limits, i, GC_2=1):
     ap = GC_2*((cd[i]-bd[i])*np.tan(theta_limits)+(bn[i]-cn[i]))
     bp = 2*GC_2*(ad[i]*(np.tan(theta_limits))- an[i])
     cp = GC_2*((bd[i]+cd[i])* (np.tan(theta_limits))-(bn[i]+cn[i]))
@@ -287,7 +287,7 @@ def psi(theta_limits,i):
     return shi_p,shi_m
 
 # For pivot joints
-def pivotJoints(an, bn, cn, ad, bd, cd):
+def pivotJoints(an, bn, cn, ad, bd, cd, GC2=1):
     for i in range(3):
         at[i] = GC2 * (an[i] * bn[i] - bn[i] * cn[i])
         bt[i] = GC2 * (an[i] * cd[i] - cn[i] * ad[i])
@@ -297,7 +297,7 @@ def pivotJoints(an, bn, cn, ad, bd, cd):
         if jlimit_jsingularity == 0:
             print("Indeterminate Joint angles")
             shi_singularity = 2 * np.arctan(at[i] / (bt[i] - ct[i]))
-        elif jlimit_jsingulatity > 0:
+        elif jlimit_jsingularity > 0:
             print("With Stationary Points")
             shi_stationary_pos = 2 * np.arctan(
                 (at[i] + math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - c[i]))
