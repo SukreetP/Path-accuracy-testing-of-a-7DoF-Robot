@@ -69,4 +69,13 @@ while time.time()-startTime < 12: #while loop runs for the next 12 seconds, beca
     if returnCode0== sim.simx_return_ok: # After initialization of streaming, it will take a few ms before the first value arrives, so check the return code
         if returnCode1== sim.simx_return_ok: # check return code for orienatation as well
             print ('object position: ',position,'  object orientation: ',eulerAngles) 
-    time.sleep(0.010) 
+    time.sleep(0.010)
+pos_field = ["x","y","z"]
+euler_field = ["alpha","beta","gamma"]
+filename = "test_configuration.csv" 
+with open(filename, 'w') as csvfile:    
+    csvwriter = csv.writer(csvfile)    
+    csvwriter.writerow(pos_field)
+    csvwriter.writerow(position)
+    csvwriter.writerow(euler_field)
+    csvwriter.writerow(eulerAngles)
