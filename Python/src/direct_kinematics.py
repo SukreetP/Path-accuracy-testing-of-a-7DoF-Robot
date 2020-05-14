@@ -3,6 +3,7 @@ from src import transformations as transform
 
 def forwardKinematics (theta):
     t0_7 = transform.homogenousTMatrix(theta)
+    print(t0_7)
     r0_7 = transform.tr2rot(t0_7)
     print("Rotmat \n",r0_7)
     orientation = transform.rot2euler(r0_7)
@@ -13,5 +14,5 @@ def forwardKinematics (theta):
 
     return position,orientation
 
-theta = [0, 0, 0, 0, math.pi/2, math.pi/4, math.pi/2]
+theta = [30*math.pi/180,-45*math.pi/180,60*math.pi/180,75*math.pi/180,-20*math.pi/180,95*math.pi/180,-80*math.pi/180]
 forwardKinematics(theta)

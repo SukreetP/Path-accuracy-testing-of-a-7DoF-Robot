@@ -5,9 +5,11 @@ from numpy import linalg as la
 from src import transformations as tf
 from sklearn import preprocessing
 
-GC4 = 1
+
 GC2 = 1
+GC4 = 1
 GC6 = 1
+
 def virtualAngles(p26,theta1):
 
     p26_norm = la.norm(p26)
@@ -133,6 +135,78 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI):
     theta_7 = np.arctan2(f1, f2)
     print('theta_7:', theta_7 * 180 / math.pi)
 
+    return theta
+def psi_pivot(joint_limits,an,bn,cn,ad,bd,cd):
+    ap = GC2 * ((cd - bd) * math.tan(joint_limits) + (bn - cn))
+    bp = 2 * GC2 * (ad * math.tan(joint_limits) - an)
+    cp = GC2 * ((bd + cd) * math.tan(joint_limits) - (bn + cn))
+    psi_p = (2 * np.arctan((-bp + math.sqrt(bp ** 2 - 4 * ap * cp)) / (2 * ap)))
+    psi_m = (2 * np.arctan((-bp - math.sqrt(bp ** 2 - 4 * ap * cp)) / (2 * ap)))
+
+    return psi_p, psi_m
+def psi_hinge(joint_limits,a,b,c):
+    psi_p = 2 * np.arctan((a + math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
+            np.cos(joint_limits) + b - c))
+    psi_m = 2 * np.arctan((a - math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
+            np.cos(joint_limits) + b- c))
+    return psi_p, psi_m
+
+def limitSingularities(As, Bs, Cs, Aw, Bw, Cw):
+    Cn = np.asarray([Cs[1, 1], -Cs[2, 2], Cw[1, 2], Cw[2, 1]],np.float32)
+    Bn = np.asarray([Bs[1, 1], -Bs[2, 2], Bw[1, 2], Bw[2, 1]],np.float32)
+    An = np.asarray([As[1, 1], -As[2, 2], Aw[1, 2], Aw[2, 1]],np.float32)
+
+    Cd = np.asarray([Cs[0, 1], -Cs[2, 0], Cw[0, 2], -Cw[2, 0]],np.float32)
+    Bd = np.asarray([Bs[0, 1], -Bs[2, 0], Bw[0, 2], -Bw[2, 0]],np.float32)
+    Ad = np.asarray([As[0, 1], -As[2, 0], Aw[0, 2], -Aw[2, 0]],np.float32)
+
+    print(An[0],Bn[1],Cn[1],Ad,Bd,Cd)
+    pivotJoints(An,Bn,Cn,Ad,Bd,Cd)
+
+# For pivot joints
+def pivotJoints(an, bn, cn, ad, bd, cd):
+    psi_theta = np.asarray([])
+    at = [0,0,0,0]
+    bt = [0,0,0,0]
+    ct = [0,0,0,0]
+
+    for i in range(4):
+        # 0th, 1st, 2nd and 3rd position in an, bn, cn and ad, bd, cd corresponds to 1st, 3rd, 5th and 7th joint
+        if i == 0 or i == 1:
+            at[i] = GC2*(an[i]*bn[i] - bn[i]*cn[i])
+            bt[i] = GC2*(an[i]*cd[i] - cn[i]*ad[i])
+            ct[i] = GC2*(an[i]*bd[i] - bn[i]*ad[i])
+        else:
+            at[i] = GC6*(an[i]*bn[i] - bn[i]*cn[i])
+            bt[i] = GC6*(an[i]*cd[i] - cn[i]*ad[i])
+            ct[i] = GC6*(an[i]*bd[i] - bn[i]*ad[i])
+
+        jlimit_jsingularity = at[i]**2 + bt[i]**2 - ct[i]**2
+        print("jlimit_jsingularity",jlimit_jsingularity)
+        if jlimit_jsingularity == 0:
+            print("Indeterminate Joint angles")
+            psi_singularity = 2 * np.arctan(at[i] / (bt[i] - ct[i]))
+        elif jlimit_jsingularity > 0:
+            print("With Stationary Points")
+            psi_stationary_pos = 2 * np.arctan(
+                (at[i] + math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - ct[i]))
+            psi_stationary_neg = 2 * np.arctan(
+                (at[i] - math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - ct[i]))
+
+        elif jlimit_jsingularity < 0:
+            print("Without Stationary Joints")
+
+        Ulimit = [170,120,170,120,175]
+        Llimit = [-170,-120,-170,-120,-170,-120,-175]
+        # Determine phi value based on joint limits
+        psi_theta[i]= np.asarray(psi_pivot(Ulimit,an[i], bn[i], cn[i], ad[i], bd[i], cd[i]), psi_pivot(Llimit,an[i], bn[i], cn[i], ad[i], bd[i], cd[i]))
+        print("PSI {} = {}".format(i,psi_theta))
+        #psi_theta_3 = psi(Ulimit,3), psi(Llimit,3)
+        #psi_theta_5 = psi(Ulimit,5), psi(Llimit,5)
+        #psi_theta_7 = psi(Ulimit,7), psi(Llimit,7)
+
+
+
 def inverseKinematics(x,y,z,a,b,c,joints):
 
     ### p07 is the position coordinates x,y,z as column vector
@@ -163,52 +237,9 @@ def inverseKinematics(x,y,z,a,b,c,joints):
     print('Virtual Angles:',v_Th)
     PSI = 0
     As,Bs,Cs,Aw,Bw,Cw = auxillaryM(v_Th,p26,r07,PSI)
+    limitSingularities(As,Bs,Cs,Aw,Bw,Cw)
     jointAngles(v_Th,As,Bs,Cs,Aw,Bw,Cw,PSI)
 
-
-'''
-Cn = [[Cs[1, 1], -Cs[2, 2], Cw[1, 2], Cw[2, 1]]]
-Bn = [[Bs[1, 1], -Bs[2, 2], Bw[1, 2], Bw[2, 1]]]
-An = [[As[1, 1], -As[2, 2], Aw[1, 2], Aw[2, 1]]]
-
-Cd = [[Cs[0, 1], -Cs[2, 0], Cw[0, 2], -Cw[2, 0]]]
-Bd = [[Bs[0, 1], -Bs[2, 0], Bw[0, 2], -Bw[2, 0]]]
-Ad = [[As[0, 1], -As[2, 0], Aw[0, 2], -Aw[2, 0]]]
-at = []
-bt =[]
-ct = []
-
-def psi(theta_limits, i, GC_2=1):
-    ap = GC_2*((cd[i]-bd[i])*np.tan(theta_limits)+(bn[i]-cn[i]))
-    bp = 2*GC_2*(ad[i]*(np.tan(theta_limits))- an[i])
-    cp = GC_2*((bd[i]+cd[i])* (np.tan(theta_limits))-(bn[i]+cn[i]))
-    PSI_p = (2*np.arctan((-bp + math.sqrt(bp**2-4*ap*cp))/(2*ap)))
-    PSI_m = (2*np.arctan((-bp - math.sqrt(bp**2-4*ap*cp))/(2*ap)))
-    return PSI_p,PSI_m
-
-# For pivot joints
-def pivotJoints(an, bn, cn, ad, bd, cd, GC2=1):
-    for i in range(3):
-        at[i] = GC2 * (an[i] * bn[i] - bn[i] * cn[i])
-        bt[i] = GC2 * (an[i] * cd[i] - cn[i] * ad[i])
-        ct[i] = GC2 * (an[i] * bd[i] - bn[i] * ad[i])
-
-        jlimit_jsingularity = math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2)
-        if jlimit_jsingularity == 0:
-            print("Indeterminate Joint angles")
-            PSI_singularity = 2 * np.arctan(at[i] / (bt[i] - ct[i]))
-        elif jlimit_jsingularity > 0:
-            print("With Stationary Points")
-            PSI_stationary_pos = 2 * np.arctan(
-                (at[i] + math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - c[i]))
-            PSI_stationary_neg = 2 * np.arctan(
-                (at[i] + math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - c[i]))
-        elif jlimit_jsingularity < 0:
-            print("Without Stationary Joints")
-        # Determine phi value based on joint limits
-        psi(Ulimit,i)
-        psi(Llimit,i)
-'''
 
 theta = [0, 0, 0, 0, math.pi/2, math.pi/4, math.pi/2]
 inverseKinematics(3.19577147e-18, 8.90954544e-02, 1.22909545e+00,7.85398163e-01,2.53632657e-17,3.14159265e+00, theta)
