@@ -192,7 +192,6 @@ def pivotJoints(an, bn, cn, ad, bd, cd):
                 (at[i] + math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - ct[i]))
             psi_stationary_neg = 2 * np.arctan(
                 (at[i] - math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - ct[i]))
-
         elif jlimit_jsingularity < 0:
             print("Without Stationary Joints")
 
@@ -241,7 +240,7 @@ def inverseKinematics(x,y,z,a,b,c,joints):
     jointAngles(v_Th,As,Bs,Cs,Aw,Bw,Cw,PSI)
 
 
-theta = [0, 0, 0, 0, math.pi/2, math.pi/4, math.pi/2]
+theta = [30*math.pi/180,-45*math.pi/180,60*math.pi/180,75*math.pi/180,-20*math.pi/180,95*math.pi/180,-80*math.pi/180]
 inverseKinematics(3.19577147e-18, 8.90954544e-02, 1.22909545e+00,7.85398163e-01,2.53632657e-17,3.14159265e+00, theta)
 
 
