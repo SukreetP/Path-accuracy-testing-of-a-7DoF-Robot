@@ -4,15 +4,15 @@ import numpy as np
 NUM_JOINTS = 7
 
 '''
-### dbs = distance from base to shoulder distance_base_shoulder
-### dse = distance from shoulder to elbow
-### dew = distance from elbow to wrist
-### dwf = distance from wrist to flange
+### dbs = distance from base to shoulder distance_base_shoulder in mm
+### dse = distance from shoulder to elbow in mm 
+### dew = distance from elbow to wrist in mm 
+### dwf = distance from wrist to flange in mm
 '''
-dbs = 0.34;
-dse = 0.40;
-dew = 0.40;
-dwf = 0.126;
+dbs = 340;
+dse = 400;
+dew = 400;
+dwf = 126;
 #DH Params
 d = [dbs, 0, dse, 0, dew, 0, dwf]
 a = [0, 0, 0, 0, 0, 0, 0]
@@ -30,7 +30,7 @@ def trMatrix (theta,i):
                                    [math.sin(theta), math.cos(theta)*math.cos(al[i]),
                                     -(math.cos(theta)*math.sin(al[i])), a[i]*math.sin(theta)],
                                    [0, math.sin(al[i]), math.cos(al[i]), d[i]],
-                                   [0, 0, 0, 1]], np.double)
+                                   [0, 0, 0, 1]])
     return transformation_m
 
 
