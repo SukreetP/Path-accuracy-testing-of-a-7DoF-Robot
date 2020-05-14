@@ -1,7 +1,5 @@
-
 import math
 import numpy as np
-
 
 NUM_JOINTS = 7
 
@@ -20,7 +18,7 @@ d = [dbs, 0, dse, 0, dew, 0, dwf]
 a = [0, 0, 0, 0, 0, 0, 0]
 al = [(-math.pi / 2), (math.pi / 2), (math.pi / 2), (-math.pi / 2), (-math.pi / 2), (math.pi / 2), 0]
 
-def homogenousMatrix(theta):
+def homogenousTMatrix(theta):
     tmatrix = np.eye(4)
     for i in range(len(theta)):
         tmatrix = np.matmul(tmatrix,trMatrix(theta[i],i))
@@ -45,25 +43,25 @@ def skewSym (vec):
 def rotZ(angle):
     cg = np.cos(angle)
     sg = np.sin(angle)
-    rotZmatrix = np.ndarray([[cg,-sg,0],
-                  [sg,cg,0],
-                  [0,0,1]],np.double)
+    rotZmatrix = np.array([[cg,-sg,0],
+                           [sg,cg,0],
+                           [0,0,1]],np.float)
     return rotZmatrix
 
 def rotY(angle):
     cb=np.cos(angle)
     sb=np.sin(angle)
-    rotY_matrix = np.ndarray([[cb,0,sb],
+    rotY_matrix = np.array([[cb,0,sb],
                   [0,1,0],
-                  [-sb,0,cb]],np.double)
+                  [-sb,0,cb]],np.float)
     return rotY_matrix
 
 def rotX(angle):
     ca=np.cos(angle)
     sa=np.sin(angle)
-    rotXmatrix =np.ndarray([[1,0,0],
+    rotXmatrix =np.array([[1,0,0],
                   [0,ca,-sa],
-                  [0,sa,ca]],np.double)
+                  [0,sa,ca]],float)
     return rotXmatrix
 
 def euler2rot(euler_angles):
@@ -72,6 +70,9 @@ def euler2rot(euler_angles):
     beta = euler_angles[1]   # Angle at rotation along y axis
     gamma = euler_angles[2]  # Angle at rotation along z axis
 
+    print (alpha)
+    print(beta)
+    print(gamma)
     # For ZYX - roll pitch yaw
     rot_matrix = np.matmul(np.matmul(rotZ(gamma),rotY(beta)),rotX(alpha))
 
