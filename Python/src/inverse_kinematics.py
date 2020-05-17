@@ -13,8 +13,8 @@ GC6 = 1
 '''Input: theta_2 or theta_4 or theta_6
    Output: GCK, either 1 or -1
 '''
- def global_coordinate(theta): 
-	pass
+def global_coordinate(theta):
+    pass
 #     if (theta> 0 or theta==0):
 #   	  GCK =1 
 #     elif(theta<0):
@@ -30,9 +30,9 @@ def virtualAngles(p26,theta1):
 
     p26_norm = la.norm(p26)
     print("p26_norm :", p26_norm)
-    print(p26_norm*p26_norm - (tf.dse*tf.dse)- (tf.dew*tf.dew)/ (2*tf.dew*tf.dse))
+    print((p26_norm*p26_norm -(tf.dse*tf.dse)-(tf.dew*tf.dew))/(2*tf.dew*tf.dse))
     ### Function to calculate joint angle 4_virtual
-    theta_4_virtual = GC4*(np.arccos(p26_norm*p26_norm - (tf.dse*tf.dse)- (tf.dew*tf.dew)/ (2*tf.dew*tf.dse)))
+    theta_4_virtual = GC4*(np.arccos((p26_norm*p26_norm-(tf.dse*tf.dse)-(tf.dew*tf.dew))/ (2*tf.dew*tf.dse)))
     theta_4_virtual_degrees = math.degrees(theta_4_virtual)
     print("Joint angle 4 virtual in degrees")
     print(theta_4_virtual_degrees)
@@ -61,7 +61,7 @@ def virtualAngles(p26,theta1):
     print("theta_1_virtual :",theta_1_virtual)
 
     ###Equation 6 :Calculation of Θ_2_v and Φ- angle formed between the shoulder-wrist vector(P26)and the shoulder-elbow vector(P24)
-    angle_phi = np.arccos(((tf.dse*tf.dse)+p26_norm**2-(
+    angle_phi = np.arccos(((tf.dse*tf.dse)+(p26_norm**2)-(
                 tf.dew*tf.dse))/(2*tf.dse*p26_norm))
     print('Angle phi :',angle_phi)
 
