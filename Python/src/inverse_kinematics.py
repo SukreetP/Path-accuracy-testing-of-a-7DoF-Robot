@@ -14,9 +14,9 @@ def virtualAngles(p26,theta1):
 
     p26_norm = la.norm(p26)
     print("p26_norm :", p26_norm)
-
+    print(p26_norm*p26_norm - (tf.dse*tf.dse)- (tf.dew*tf.dew)/ (2*tf.dew*tf.dse))
     ### Function to calculate joint angle 4_virtual
-    theta_4_virtual = GC4*(np.arccos(p26_norm**2-(tf.dse*tf.dse)-(tf.dew*tf.dew)/(2*tf.dew*tf.dse)))
+    theta_4_virtual = GC4*(np.arccos(p26_norm*p26_norm - (tf.dse*tf.dse)- (tf.dew*tf.dew)/ (2*tf.dew*tf.dse)))
     theta_4_virtual_degrees = math.degrees(theta_4_virtual)
     print("Joint angle 4 virtual in degrees")
     print(theta_4_virtual_degrees)
@@ -56,6 +56,7 @@ def virtualAngles(p26,theta1):
 
     virtualTheta = np.asarray([theta_1_virtual,theta_2_virtual,theta_3_virtual,theta_4_virtual],np.float32)
     return virtualTheta
+
 def auxillaryM (virtualTheta,p26,r07,PSI):
 
     p26_unit = preprocessing.normalize(p26.T, norm='l1')
@@ -236,12 +237,12 @@ def inverseKinematics(x,y,z,a,b,c,joints):
     print('Virtual Angles:',v_Th)
     PSI = 0
     As,Bs,Cs,Aw,Bw,Cw = auxillaryM(v_Th,p26,r07,PSI)
-    limitSingularities(As,Bs,Cs,Aw,Bw,Cw)
+    #limitSingularities(As,Bs,Cs,Aw,Bw,Cw)
     jointAngles(v_Th,As,Bs,Cs,Aw,Bw,Cw,PSI)
 
 
 theta = [30*math.pi/180,-45*math.pi/180,60*math.pi/180,75*math.pi/180,-20*math.pi/180,95*math.pi/180,-80*math.pi/180]
-inverseKinematics(3.19577147e-18, 8.90954544e-02, 1.22909545e+00,7.85398163e-01,2.53632657e-17,3.14159265e+00, theta)
+inverseKinematics(-299.08957306,-542.70041488,678.83033423,0.02228755,-0.32473277,0.09474228, theta)
 
 
 
