@@ -10,6 +10,22 @@ GC2 = 1
 GC4 = 1
 GC6 = 1
 
+'''Input: theta_2 or theta_4 or theta_6
+   Output: GCK, either 1 or -1
+'''
+ def global_coordinate(theta): 
+	pass
+#     if (theta> 0 or theta==0):
+#   	  GCK =1 
+#     elif(theta<0):
+#   	  GCK=-1
+#     return GCK
+# 
+# GC2 = global_coordinate(theta_2)
+# GC4 = global_coordinate(theta_4)
+# GC6 = global_coordinate(theta_6)
+
+
 def virtualAngles(p26,theta1):
 
     p26_norm = la.norm(p26)
