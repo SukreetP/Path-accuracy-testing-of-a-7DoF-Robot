@@ -7,14 +7,14 @@ Created on Fri May 15 18:11:39 2020
 import math
 import unittest
 import numpy as np
-from transformations import homogenousTMatrix
+from src import transformations as tf
 #from inverse_kinematics import inverseKinematics
 
 #Input joint angles
 theta = np.array([30,-45,60,75,-20,95,-80])
 arr = [float(int(x1)*(math.pi/180)) for x1 in theta]
 #print(arr) #prints the value in radians
-n = homogenousTMatrix(arr)
+n = tf.homogenousTMatrix(arr)
 
 
 #GC values

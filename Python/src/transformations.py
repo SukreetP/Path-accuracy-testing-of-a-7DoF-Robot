@@ -70,9 +70,9 @@ def euler2rot(euler_angles):
     beta = euler_angles[1]   # Angle at rotation along y axis
     gamma = euler_angles[2]  # Angle at rotation along z axis
 
-    print (alpha)
-    print(beta)
-    print(gamma)
+    #print (alpha)
+    #print(beta)
+    #print(gamma)
     # For ZYX - roll pitch yaw
     rot_matrix = np.matmul(np.matmul(rotZ(gamma),rotY(beta)),rotX(alpha))
 
