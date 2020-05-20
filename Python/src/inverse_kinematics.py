@@ -1,32 +1,19 @@
 ### Inverse Kinematics of LBR iiwa7 R800
-import math
+import math,cmath
 import numpy as np
 from numpy import linalg as la
 from src import transformations as tf
 from sklearn import preprocessing
 
-
-GC2 = 1
-GC4 = 1
-GC6 = 1
-
 '''Input: theta_2 or theta_4 or theta_6
    Output: GCK, either 1 or -1
 '''
 def global_coordinate(theta):
-    pass
-#     if (theta> 0 or theta==0):
-#   	  GCK =1 
-#     elif(theta<0):
-#   	  GCK=-1
-#     return GCK
-# 
-# GC2 = global_coordinate(theta_2)
-# GC4 = global_coordinate(theta_4)
-# GC6 = global_coordinate(theta_6)
-
-
-def virtualAngles(p26,theta1):
+    if theta> 0 or theta==0:
+        return 1
+    elif theta<0:
+        return -1
+def virtualAngles(p26,theta1,GC4):
 
     p26_norm = la.norm(p26)
     print("p26_norm : ", p26_norm)
@@ -71,9 +58,9 @@ def virtualAngles(p26,theta1):
     return virtualTheta
 def auxillaryM (virtualTheta,p26,r07,PSI):
 
-    #p26_unit = preprocessing.normalize(p26.T, norm='l1')  #unit =/= normalization. To find a unit vector you need: p26/p26_norm
+    #p26_unit = np.asarray(preprocessing.normalize(p26.T, norm='l2')  #unit =/= normalization. To find a unit vector you need: p26/p26_norm
     p26_unit = p26/la.norm(p26)
-    print('p26_unit : ',p26_unit.flatten())
+    print('p26_unit : ',p26_unit)
     p26_skew = tf.skewSym(p26_unit.flatten())
     print("p26_skew : \n", p26_skew)
 
@@ -115,21 +102,30 @@ def auxillaryM (virtualTheta,p26,r07,PSI):
     print("Cw : \n", Cw)
 
     return As,Bs,Cs,Aw,Bw,Cw
-def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI):
+def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI,GC2,GC6):
 
     a1 = GC2 * (As[1, 1]*np.sin(PSI) + Bs[1, 1]*np.cos(PSI) + Cs[1, 1])
     a2 = GC2 * (As[0, 1]*np.sin(PSI) + Bs[0 , 1]*np.cos(PSI) + Cs[0, 1])
     theta_1 = np.arctan2(a1, a2)
+    if theta_1*180/math.pi > 170 or theta_1*180/math.pi < -170:
+        print("No solution exists within the limits")
+        return None
     #print('theta_1:',theta_1*180/math.pi)
 
     b1 = As[2, 1]*np.sin(PSI) + Bs[2, 1]*np.cos(PSI) + Cs[2, 1]
     #print('theta_2_arcos_input:', b1)
     theta_2 = GC2 * np.arccos(b1)
+    if theta_2*180/math.pi > 120 or theta_2*180/math.pi < -120:
+        print("No solution exists within the limits")
+        return None
     #print('theta_2:', theta_2 * 180 / math.pi)
 
     c1 = GC2 * (-As[2, 2]*np.sin(PSI) - Bs[2, 2]*np.cos(PSI) - Cs[2, 2])
     c2 = GC2 * (-As[2, 0]*np.sin(PSI) - Bs[2, 0]*np.cos(PSI) - Cs[2, 0])
-    theta_3 = np.arctan2(c1, c2)
+    theta_3 = np.arctan2(c1,c2)
+    if theta_3*180/math.pi > 170 or theta_3*180/math.pi < -170:
+        print("No solution exists within the limits")
+        return None
     #print('theta_3:', theta_3 * 180 / math.pi)
 
     theta_4 = v_Th[3]
@@ -140,51 +136,50 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI):
     d1 = GC6 * (Aw[1, 2]*np.sin(PSI) + Bw[1, 2]*np.cos(PSI) + Cw[1, 2])
     d2 = GC6 * (Aw[0, 2]*np.sin(PSI) + Bw[0, 2]*np.cos(PSI) + Cw[0, 2])
     theta_5 = np.arctan2(d1, d2)
+    if theta_5*180/math.pi > 170 or theta_5*180/math.pi < -170:
+        print("No solution exists within the limits")
+        return None
     #print('theta_5:', theta_5 * 180 / math.pi)
 
     # Equation 23
     e1 = Aw[2, 2]*np.sin(PSI) + Bw[2, 2]*np.cos(PSI) + Cw[2, 2]
     #print('theta_2_arcos_input:', e1)
     theta_6 = GC6 * np.arccos(e1)
+    if theta_6*180/math.pi > 120 or theta_6*180/math.pi < -120:
+        print("No solution exists within the limits")
+        return None
     #print('theta_6:', theta_6 * 180 / math.pi)
 
     # Eqution 24
     f1 = GC6 * (Aw[2, 1]*np.sin(PSI) + Bw[2, 1]*np.cos(PSI) + Cw[2, 1])
     f2 = GC6 * (-Aw[2, 0]*np.sin(PSI) - Bw[2, 0]*np.cos(PSI) - Cw[2, 0])
     theta_7 = np.arctan2(f1, f2)
+    if theta_7*180/math.pi > 175 or theta_7*180/math.pi < -175:
+        print("No solution exists within the limits")
+        return None
     #print('theta_7:',  theta_7* 180 / math.pi)
 
     theta = np.asarray([theta_1,theta_2,theta_3,theta_4,theta_5,theta_6,theta_7])
     print(theta*180/math.pi)
     return theta
-def psi_pivot(joint_limits,an,bn,cn,ad,bd,cd):
+def psi_pivot(joint_limits,an,bn,cn,ad,bd,cd,GC2):
     ap = GC2 * ((cd - bd) * math.tan(joint_limits) + (bn - cn))
     bp = 2 * GC2 * (ad * math.tan(joint_limits) - an)
     cp = GC2 * ((bd + cd) * math.tan(joint_limits) - (bn + cn))
-    psi_p = (2 * np.arctan((-bp + math.sqrt(bp ** 2 - 4 * ap * cp)) / (2 * ap)))
-    psi_m = (2 * np.arctan((-bp - math.sqrt(bp ** 2 - 4 * ap * cp)) / (2 * ap)))
-
-    return psi_p, psi_m
+    psi_m = cmath.phase(2 * cmath.atan((-bp- cmath.sqrt(bp**2 - 4*ap*cp)) / (2*ap)))
+    psi_p = cmath.phase(2 * cmath.atan((-bp+ cmath.sqrt(bp ** 2 - 4 * ap * cp)) / (2 * ap)))
+    print(psi_m*180/math.pi,psi_p*180/math.pi)
+    return [psi_p, psi_m]
 def psi_hinge(joint_limits,a,b,c):
     psi_p = 2 * np.arctan((a + math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
             np.cos(joint_limits) + b - c))
     psi_m = 2 * np.arctan((a - math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
             np.cos(joint_limits) + b- c))
     return psi_p, psi_m
-def limitSingularities(As, Bs, Cs, Aw, Bw, Cw):
-    Cn = np.asarray([Cs[1, 1], -Cs[2, 2], Cw[1, 2], Cw[2, 1]],np.float32)
-    Bn = np.asarray([Bs[1, 1], -Bs[2, 2], Bw[1, 2], Bw[2, 1]],np.float32)
-    An = np.asarray([As[1, 1], -As[2, 2], Aw[1, 2], Aw[2, 1]],np.float32)
-
-    Cd = np.asarray([Cs[0, 1], -Cs[2, 0], Cw[0, 2], -Cw[2, 0]],np.float32)
-    Bd = np.asarray([Bs[0, 1], -Bs[2, 0], Bw[0, 2], -Bw[2, 0]],np.float32)
-    Ad = np.asarray([As[0, 1], -As[2, 0], Aw[0, 2], -Aw[2, 0]],np.float32)
-
-    print(An[0],Bn[1],Cn[1],Ad,Bd,Cd)
-    pivotJoints(An,Bn,Cn,Ad,Bd,Cd)
-# For pivot joints
-def pivotJoints(an, bn, cn, ad, bd, cd):
-    psi_theta = np.asarray([])
+def pivotJoints(an, bn, cn, ad, bd, cd,GC2,GC6):
+    psi_theta = []
+    test_u = []
+    test_l = []
     at = [0,0,0,0]
     bt = [0,0,0,0]
     ct = [0,0,0,0]
@@ -217,16 +212,33 @@ def pivotJoints(an, bn, cn, ad, bd, cd):
         Ulimit = [170,120,170,120,175]
         Llimit = [-170,-120,-170,-120,-170,-120,-175]
         # Determine phi value based on joint limits
-        psi_theta[i]= np.asarray(psi_pivot(Ulimit,an[i], bn[i], cn[i], ad[i], bd[i], cd[i]), psi_pivot(Llimit,an[i], bn[i], cn[i], ad[i], bd[i], cd[i]))
-        print("PSI {} = {}".format(i,psi_theta))
+        test_u.append(psi_pivot(Ulimit[i], an[i], bn[i], cn[i], ad[i], bd[i], cd[i],GC2))
+        test_l.append(psi_pivot(Llimit[i],an[i], bn[i], cn[i], ad[i], bd[i], cd[i],GC2))
+        #psi_theta.append(test_u)
+        #print("PSI {} ranges from {}\n\t{}".format(i,test_u*180/math.pi,test_l[i]*180/math.pi))
         #psi_theta_3 = psi(Ulimit,3), psi(Llimit,3)
         #psi_theta_5 = psi(Ulimit,5), psi(Llimit,5)
         #psi_theta_7 = psi(Ulimit,7), psi(Llimit,7)
+    print(np.asarray(test_l)*180/math.pi)
+    print(np.asarray(test_u)*180/math.pi)
+def limitSingularities(As, Bs, Cs, Aw, Bw, Cw,GC2,GC6):
+    Cn = np.asarray([Cs[1, 1], -Cs[2, 2], Cw[1, 2], Cw[2, 1]],np.float32)
+    Bn = np.asarray([Bs[1, 1], -Bs[2, 2], Bw[1, 2], Bw[2, 1]],np.float32)
+    An = np.asarray([As[1, 1], -As[2, 2], Aw[1, 2], Aw[2, 1]],np.float32)
 
-
+    Cd = np.asarray([Cs[0, 1], -Cs[2, 0], Cw[0, 2], -Cw[2, 0]],np.float32)
+    Bd = np.asarray([Bs[0, 1], -Bs[2, 0], Bw[0, 2], -Bw[2, 0]],np.float32)
+    Ad = np.asarray([As[0, 1], -As[2, 0], Aw[0, 2], -Aw[2, 0]],np.float32)
+    #print(An[0],Bn[1],Cn[1],Ad,Bd,Cd)
+    pivotJoints(An,Bn,Cn,Ad,Bd,Cd,GC2,GC6)
 
 
 def inverseKinematics(x,y,z,a,b,c,joints):
+
+    GC2 = global_coordinate(joints[1])
+    GC4 = global_coordinate(joints[3])
+    GC6 = global_coordinate(joints[5])
+    print(GC2, GC4, GC6)
 
     ### p07 is the position coordinates x,y,z as column vector
     p07=np.array([[x],[y],[z]])
@@ -257,14 +269,16 @@ def inverseKinematics(x,y,z,a,b,c,joints):
     p26 = np.asarray(p07-p02-np.matmul(r07, p67))
     print("p26:",p26)
 
-    v_Th = virtualAngles(p26,joints[0])
+    v_Th = virtualAngles(p26,joints[0],GC4)
     print('Virtual Angles:',v_Th*180/math.pi)
     PSI = [0,90*math.pi/180,-90*math.pi/180]
     As,Bs,Cs,Aw,Bw,Cw = auxillaryM(v_Th,p26,r07,PSI)
-    #limitSingularities(As,Bs,Cs,Aw,Bw,Cw)
-    jointAngles(v_Th,As,Bs,Cs,Aw,Bw,Cw,PSI[0])
-    jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI[1])
-    jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI[2])
+    limitSingularities(As,Bs,Cs,Aw,Bw,Cw,GC2,GC6)
+    #jointAngles(v_Th,As,Bs,Cs,Aw,Bw,Cw,PSI[0],GC2,GC6)
+    for PSI in range(-180,180,1):
+        print("PSI = ",PSI)
+        jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI*math.pi/180 ,GC2,GC6)
+    #jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI[2],GC2,GC6)
 
 theta = [30*math.pi/180,-45*math.pi/180,60*math.pi/180,75*math.pi/180,-20*math.pi/180,95*math.pi/180,-80*math.pi/180]
 inverseKinematics(-299.08957306,-542.70041488,678.83033423,0.02228755,-0.32473277,0.09474228, theta)
