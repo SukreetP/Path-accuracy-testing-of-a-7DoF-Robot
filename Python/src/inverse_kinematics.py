@@ -72,7 +72,7 @@ def virtualAngles(p26,theta1):
 
 def auxillaryM (virtualTheta,p26,r07,PSI):
 
-    p26_unit = preprocessing.normalize(p26.T, norm='l1')
+    p26_unit = preprocessing.normalize(p26.T, norm='l1')  #unit =/= normalization. To find a unit vector you need: p26/p26_norm
     print('p26_unit : ',p26_unit.flatten())
     p26_skew = tf.skewSym(p26_unit.flatten())
     print("p26_skew : \n", p26_skew)
