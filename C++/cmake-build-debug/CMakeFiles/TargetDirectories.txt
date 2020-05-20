@@ -1,3 +1,0 @@
-C:/Users/tanya/OneDrive/Desktop/GitHub/robotic_path_testing_project/C++/cmake-build-debug/CMakeFiles/sdri_ctrl2019.dir
-C:/Users/tanya/OneDrive/Desktop/GitHub/robotic_path_testing_project/C++/cmake-build-debug/CMakeFiles/edit_cache.dir
-C:/Users/tanya/OneDrive/Desktop/GitHub/robotic_path_testing_project/C++/cmake-build-debug/CMakeFiles/rebuild_cache.dir
