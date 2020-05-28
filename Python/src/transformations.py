@@ -20,8 +20,8 @@ al = [(-math.pi / 2), (math.pi / 2), (math.pi / 2), (-math.pi / 2), (-math.pi / 
 
 def homogenousTMatrix(theta):
     tmatrix = np.eye(4)
-    for i in range(len(theta)):
-        tmatrix = np.matmul(tmatrix,trMatrix(theta[i],i))
+    for i in theta:
+        tmatrix = np.matmul(tmatrix,trMatrix(i,theta.index(i)))
     return tmatrix
 
 def trMatrix (theta,i):

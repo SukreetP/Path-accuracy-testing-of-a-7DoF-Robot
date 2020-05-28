@@ -8,11 +8,15 @@ from sklearn import preprocessing
 '''Input: theta_2 or theta_4 or theta_6
    Output: GCK, either 1 or -1
 '''
+
+
 def global_coordinate(theta):
-    if theta> 0 or theta==0:
+    if theta > 0 or theta == 0:
         return 1
-    elif theta<0:
+    elif theta < 0:
         return -1
+
+
 def virtualAngles(p26,theta1,GC4):
 
     p26_norm = la.norm(p26)
@@ -56,6 +60,8 @@ def virtualAngles(p26,theta1,GC4):
 
     virtualTheta = np.asarray([theta_1_virtual,theta_2_virtual,theta_3_virtual,theta_4_virtual],np.float32)
     return virtualTheta
+
+
 def auxillaryM (virtualTheta,p26,r07,PSI):
 
     #p26_unit = np.asarray(preprocessing.normalize(p26.T, norm='l2')  #unit =/= normalization. To find a unit vector you need: p26/p26_norm
@@ -102,6 +108,8 @@ def auxillaryM (virtualTheta,p26,r07,PSI):
     print("Cw : \n", Cw)
 
     return As,Bs,Cs,Aw,Bw,Cw
+
+
 def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI,GC2,GC6):
 
     a1 = GC2 * (As[1, 1]*np.sin(PSI) + Bs[1, 1]*np.cos(PSI) + Cs[1, 1])
@@ -162,6 +170,8 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI,GC2,GC6):
     theta = np.asarray([theta_1,theta_2,theta_3,theta_4,theta_5,theta_6,theta_7])
     print(theta*180/math.pi)
     return theta
+
+
 def psi_pivot(joint_limits,an,bn,cn,ad,bd,cd,GC2):
     ap = GC2 * ((cd - bd) * math.tan(joint_limits) + (bn - cn))
     bp = 2 * GC2 * (ad * math.tan(joint_limits) - an)
@@ -170,12 +180,16 @@ def psi_pivot(joint_limits,an,bn,cn,ad,bd,cd,GC2):
     psi_p = cmath.phase(2 * cmath.atan((-bp+ cmath.sqrt(bp ** 2 - 4 * ap * cp)) / (2 * ap)))
     print(psi_m*180/math.pi,psi_p*180/math.pi)
     return [psi_p, psi_m]
+
+
 def psi_hinge(joint_limits,a,b,c):
     psi_p = 2 * np.arctan((a + math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
             np.cos(joint_limits) + b - c))
     psi_m = 2 * np.arctan((a - math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
             np.cos(joint_limits) + b- c))
     return psi_p, psi_m
+
+
 def pivotJoints(an, bn, cn, ad, bd, cd,GC2,GC6):
     psi_theta = []
     test_u = []
@@ -221,6 +235,8 @@ def pivotJoints(an, bn, cn, ad, bd, cd,GC2,GC6):
         #psi_theta_7 = psi(Ulimit,7), psi(Llimit,7)
     print(np.asarray(test_l)*180/math.pi)
     print(np.asarray(test_u)*180/math.pi)
+
+
 def limitSingularities(As, Bs, Cs, Aw, Bw, Cw,GC2,GC6):
     Cn = np.asarray([Cs[1, 1], -Cs[2, 2], Cw[1, 2], Cw[2, 1]],np.float32)
     Bn = np.asarray([Bs[1, 1], -Bs[2, 2], Bw[1, 2], Bw[2, 1]],np.float32)

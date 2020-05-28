@@ -7,45 +7,67 @@ Created on Fri May 15 18:11:39 2020
 import math
 import unittest
 import numpy as np
-from src import transformations as tf
-#from inverse_kinematics import inverseKinematics
+from transformations import homogenousTMatrix
+from transformations import tr2rot
+from transformations import rot2euler
+from transformations import pos
 
-#Input joint angles
-theta = np.array([30,-45,60,75,-20,95,-80])
-arr = [float(int(x1)*(math.pi/180)) for x1 in theta]
-#print(arr) #prints the value in radians
-n = tf.homogenousTMatrix(arr)
+# from inverse_kinematics import global_coordinate
+# from inverse_kinematics import jointAngles
+# from inverse_kinematics import inverseKinematics
 
 
-#GC values
-#GC_values = (input("Enter GC values : "))
-#x = 3
-#a = [int(x) for x in GC_values.split()]
-#print(a)
+# Input joint angles
+theta = [30 * math.pi / 180, -45 * math.pi / 180, 60 * math.pi / 180, 75 * math.pi / 180, -20 * math.pi / 180,
+         95 * math.pi / 180, -80 * math.pi / 180]
+# print(arr) #prints the value in radians
+h = homogenousTMatrix(theta)
+print("Transformation_matrix \n", h)
 
-#input Psi vlaues
-#Psi_value = float(input("Enter Psi value : "))
-#print(Psi_value)
+r = tr2rot(h)
+print("\n Rotational_matrix \n", r)
 
-Resulting_matrix = np.array([[ 9.43485717e-01 -1.01655600e-01 -3.15437537e-01 -2.99089573e+02],
- [  8.96564010e-02,   9.94595417e-01,  -5.23611126e-02,         -5.42700415e+02],
- [  3.19055529e-01,   2.11209675e-02,   9.47500646e-01,          6.78830334e+02],
- [  0.00000000e+00,   0.00000000e+00,   0.00000000e+00,          1.00000000e+00]])
+orientation = rot2euler(r)
+position = pos(h)
 
-#Resulting_inverse_kinematics = np.array([[-115.8158,107.2721, 0.,75. , -143.2641,25.8884, -90.9575]])
+print("\n position \n", position)
+print("\n orientation \n", orientation)
+
+s = np.concatenate((position, orientation))
+print("\n Position_&_Orientation \n", s)
+
+# GC values
+# GC_values = (input("Enter GC values : "))
+# x = 3
+# a = [int(x) for x in GC_values.split()]
+# print(a)
+
+# input Psi vlaues
+# Psi_value = float(input("Enter Psi value : "))
+# print(Psi_value)
+
+# inverseKinematics(-299.08957306,-542.70041488,678.83033423,0.02228755,-0.32473277,0.09474228, arr)
+# print(inverseKinematics)
+
+Resulting_matrix = np.array([[9.43500000e-01, -1.01700000e-01, -3.15400000e-01, -2.99089600e+02],
+                             [8.97000000e-02, 9.94600000e-01, -5.24000000e-02, -5.42700400e+02],
+                             [3.19100000e-01, 2.11000000e-02, 9.47500000e-01, 6.78830300e+02],
+                             [0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00]])
+
+
+# Resulting_joint_angles = np.array([[-115.8158,107.2721, 0.,75. , -143.2641,25.8884, -90.9575]])
 
 class Test_transformation_matrix(unittest.TestCase):
-    
+
     def test_result_1(self):
-        self.assertTrue((n == Resulting_matrix).all,"Should be the resulting transformation matrix")
-        
+        self.assertTrue((h == Resulting_matrix).all, "Should be the resulting transformation matrix")
 
 
-#class Test_inverse_kinematics(unittest.TestCase):
-    
-    #def test_result_2(self):
-       # self.assertTrue(expr)
-        
-        
+# class Test_inverse_kinematics(unittest.TestCase):
+
+# def test_result_2(self):
+# self.assertTrue(())
+
+
 if __name__ == '__main__':
-     unittest.main()
+    unittest.main()
