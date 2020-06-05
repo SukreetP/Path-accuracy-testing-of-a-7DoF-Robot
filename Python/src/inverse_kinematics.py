@@ -83,11 +83,11 @@ class InverseKinematics:
         # configuration = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI * math.pi / 180, GC2, GC6)
         # return configuration
 
-        if joint_angles.all() is None:
+        if joint_angles is None:
             configuration = "No solution exists within the limits"
         else:
-            configuration = [math.degrees(joint_angles[0]), math.degrees(joint_angles[1]), math.degrees(joint_angles[2]), math.degrees(joint_angles[3]), math.degrees(joint_angles[4]),math.degrees(joint_angles[5]), math.degrees(joint_angles[6])]
-
+            configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
+        print(configuration)
         return configuration
 
 
