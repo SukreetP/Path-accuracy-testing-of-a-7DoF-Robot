@@ -7,7 +7,7 @@ Created on Fri May 15 18:11:39 2020
 import math
 import unittest
 import numpy as np
-from transformations import homogenousTMatrix
+from transformations import homogeneousTMatrix
 from transformations import tr2rot
 from transformations import rot2euler
 from transformations import pos
@@ -21,7 +21,7 @@ from transformations import pos
 theta = [30 * math.pi / 180, -45 * math.pi / 180, 60 * math.pi / 180, 75 * math.pi / 180, -20 * math.pi / 180,
          95 * math.pi / 180, -80 * math.pi / 180]
 # print(arr) #prints the value in radians
-h = homogenousTMatrix(theta)
+h = homogeneousTMatrix(theta)
 print("Transformation_matrix \n", h)
 
 r = tr2rot(h)
@@ -63,7 +63,7 @@ class Test_transformation_matrix(unittest.TestCase):
         self.assertTrue((h == Resulting_matrix).all, "Should be the resulting transformation matrix")
 
 
-# class Test_inverse_kinematics(unittest.TestCase):
+ #class Test_inverse_kinematics(unittest.TestCase):
 
 # def test_result_2(self):
 # self.assertTrue(())
