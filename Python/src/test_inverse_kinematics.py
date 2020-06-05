@@ -9,7 +9,7 @@ cfg_test = [30,-45,60,75,-20,95,-80]
 cfg_to_radians_test = transform.convert_degree_to_radians(cfg_test)
 
 
-def test_inverse_kinematics_psi_minus90():
+def test_inverse_kinematics_psi_90():
     # TEST 1:
     # Given:
     gc = [-1, 1, 1]
@@ -54,7 +54,7 @@ def test_inverse_kinematics_psi_0():
     assert trajectory_test == trajectory_received
 
 
-def test_inverse_kinematics_psi_90():
+def test_inverse_kinematics_psi_minus90():
 
     #TEST 5:
     # Given:

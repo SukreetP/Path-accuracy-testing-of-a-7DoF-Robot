@@ -30,7 +30,7 @@ for j in range(7):
     errorCodeJoints[j], iiwa7_handle_joint[j] = sim.simxGetObjectHandle(clientID, list_of_joints[j],
                                                                         sim.simx_opmode_blocking)
 
-# below code gets the object handle for each link (bwtween the joints)
+# below code gets the object handle for each link (between the joints)
 list_of_links = ['LBR_iiwa_7_R800_link1', 'LBR_iiwa_7_R800_link2', 'LBR_iiwa_7_R800_link3', 'LBR_iiwa_7_R800_link4', \
                  'LBR_iiwa_7_R800_link5', 'LBR_iiwa_7_R800_link6', 'LBR_iiwa_7_R800_link7', 'LBR_iiwa_7_R800_link8']
 iiwa7_handle_link = []
@@ -52,7 +52,7 @@ targetPositions3 = json.dumps(targetAngles3)
 # targetPositions4=json.dumps(targetAngles4)
 
 
-# below code sends the strings as signals to coppeliasim
+# below code sends the strings as signals to CoppeliaSim
 returnErrorSetString1 = sim.simxSetStringSignal(clientID, 'targetPositions1', targetPositions1, sim.simx_opmode_oneshot)
 returnErrorSetString2 = sim.simxSetStringSignal(clientID, 'targetPositions2', targetPositions2, sim.simx_opmode_oneshot)
 returnErrorSetString3 = sim.simxSetStringSignal(clientID, 'targetPositions3', targetPositions3, sim.simx_opmode_oneshot)
@@ -72,7 +72,7 @@ while time.time() - startTime < 12:  # while loop runs for the next 12 seconds, 
     returnCode1, eulerAngles = sim.simxGetObjectOrientation(clientID, iiwa7_handle_joint[6], -1,
                                                             sim.simx_opmode_buffer)  # get eulerAngles (alpha,beta,gamma) for joint 0
     if returnCode0 == sim.simx_return_ok:  # After initialization of streaming, it will take a few ms before the first value arrives, so check the return code
-        if returnCode1 == sim.simx_return_ok:  # check return code for orienatation as well
+        if returnCode1 == sim.simx_return_ok:  # check return code for orientation as well
             print ('object position: ', position, '  object orientation: ', eulerAngles)
     time.sleep(0.010)
 pos_field = ["x", "y", "z"]

@@ -9,9 +9,11 @@ from sklearn import preprocessing
    Output: GCK, either 1 or -1
 '''
 
+
 # modified for testing test_inverse_kinematics.py
 def global_coordinate(theta,g):
     return g
+
 
 class InverseKinematics:
     # Creates constructor for class object
@@ -34,7 +36,7 @@ class InverseKinematics:
         GC6 = global_coordinate(self.theta[5], self.gc[2])
         print(GC2, GC4, GC6)
         print(self.theta)
-        ### p07 is the position coordinates x,y,z as column vector
+        # p07 is the position coordinates x,y,z as column vector
         p07 = np.array([[self.x], [self.y], [self.z]])
         print("p07:\n", p07)
 
@@ -73,6 +75,7 @@ class InverseKinematics:
 
         As, Bs, Cs, Aw, Bw, Cw = tf.auxillaryM(virtual_theta, p26, r07)
         tf.limitSingularities(As, Bs, Cs, Aw, Bw, Cw, GC2, GC6)
+
         # modified for testing test_inverse_kinematics.py
         print("PSI = ", self.psi)
         # modified for testing test_inverse_kinematics.py
@@ -87,7 +90,7 @@ class InverseKinematics:
             configuration = "No solution exists within the limits"
         else:
             configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
-        print(configuration)
+
         return configuration
 
 

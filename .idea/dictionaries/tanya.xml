@@ -2,10 +2,23 @@
   <dictionary name="tanya">
     <words>
       <w>arcos</w>
+      <w>asarray</w>
+      <w>auxillary</w>
+      <w>coppelia</w>
+      <w>csvfile</w>
+      <w>csvwriter</w>
+      <w>iiwa</w>
+      <w>jlimit</w>
+      <w>jsingularity</w>
+      <w>llimit</w>
       <w>rtmatrix</w>
       <w>tmatrix</w>
+      <w>ulimit</w>
       <w>xmatrix</w>
+      <w>xplane</w>
+      <w>yplane</w>
       <w>zmatrix</w>
+      <w>zplane</w>
     </words>
   </dictionary>
 </component>

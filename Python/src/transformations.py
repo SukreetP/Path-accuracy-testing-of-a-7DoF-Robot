@@ -11,16 +11,16 @@ NUM_JOINTS = 7
 ### dew = distance from elbow to wrist in mm 
 ### dwf = distance from wrist to flange in mm
 '''
-dbs = 340;
-dse = 400;
-dew = 400;
-dwf = 126;
+dbs = 340
+dse = 400
+dew = 400
+dwf = 126
 #DH Params
 d = [dbs, 0, dse, 0, dew, 0, dwf]
 a = [0, 0, 0, 0, 0, 0, 0]
 al = [(-math.pi / 2), (math.pi / 2), (math.pi / 2), (-math.pi / 2), (-math.pi / 2), (math.pi / 2), 0]
 
-### helper functions for direct_kinematics.py
+# helper functions for direct_kinematics.py
 
 
 def homogeneousTMatrix(theta):
@@ -34,7 +34,7 @@ def convert_degree_to_radians(theta):
     return [i*math.pi/180 for i in theta]
 
 
-def trMatrix (theta,i):
+def trMatrix(theta,i):
     transformation_m = np.asarray([[math.cos(theta), -(math.sin(theta)*math.cos(al[i])),
                                     math.sin(theta)*math.sin(al[i]), a[i]*math.cos(theta)],
                                    [math.sin(theta), math.cos(theta)*math.cos(al[i]),
@@ -44,11 +44,12 @@ def trMatrix (theta,i):
     return transformation_m
 
 
-def skewSym (vec):
+def skewSym(vec):
     test = np.array([[0, -vec[2], vec[1]],
                      [vec[2], 0, -vec[0]],
                      [-vec[1], vec[0], 0]])
     return test
+
 
 def rotZ(angle):
     cg = np.cos(angle)
@@ -58,6 +59,7 @@ def rotZ(angle):
                            [0,0,1]],np.float)
     return rotZmatrix
 
+
 def rotY(angle):
     cb=np.cos(angle)
     sb=np.sin(angle)
@@ -66,6 +68,7 @@ def rotY(angle):
                   [-sb,0,cb]],np.float)
     return rotY_matrix
 
+
 def rotX(angle):
     ca=np.cos(angle)
     sa=np.sin(angle)
@@ -73,6 +76,7 @@ def rotX(angle):
                   [0,ca,-sa],
                   [0,sa,ca]],float)
     return rotXmatrix
+
 
 def euler2rot(euler_angles):
 
@@ -88,6 +92,7 @@ def euler2rot(euler_angles):
 
     return rot_matrix
 
+
 def rot2euler(rtmatrix):
 
     alpha = np.arctan2(rtmatrix[2, 1], rtmatrix[2, 2])
@@ -97,6 +102,7 @@ def rot2euler(rtmatrix):
     euler_angles = np.array([alpha,beta,gamma],np.double)
 
     return euler_angles
+
 
 def tr2rot(tmatrix):
     if tmatrix.shape == (4,4):
@@ -111,18 +117,19 @@ def pos(tmatrix):
     else:
         print("Shape of the input matrix is {}. It is not a homogeneous matrix. ", tmatrix.shape)
 
-### helper functions for inverse_kinematics.py
+# helper functions for inverse_kinematics.py
+
 
 def virtualAngles(p26, theta1, GC4):
     p26_norm = la.norm(p26)
     print("p26_norm : ", p26_norm)
     # print((p26_norm*p26_norm -(tf.dse*tf.dse)-(tf.dew*tf.dew))/(2*tf.dew*tf.dse))
-    ### Function to calculate joint angle 4_virtual
+    # Function to calculate joint angle 4_virtual
     theta_4_virtual = GC4 * (np.arccos((p26_norm * p26_norm - (tf.dse * dse) - (dew * dew)) / (2 * dew * dse)))
     theta_4_virtual_degrees = math.degrees(theta_4_virtual)
     print("Joint angle 4 virtual in degrees", theta_4_virtual_degrees)
 
-    ###  theta_3_virtual is zero because shoulder-elbow vector and wrist-elbow vector are aligned in the same xy-plane.
+    #  theta_3_virtual is zero because shoulder-elbow vector and wrist-elbow vector are aligned in the same xy-plane.
     theta_3_virtual = 0
     print("Joint 3 virtual : ", theta_3_virtual)
 
@@ -144,12 +151,12 @@ def virtualAngles(p26, theta1, GC4):
         theta_1_virtual = 0
     print("theta_1_virtual :", theta_1_virtual * 180 / math.pi)
 
-    ###Equation 6 :Calculation of Θ_2_v and Φ- angle formed between the shoulder-wrist vector(P26)and the shoulder-elbow vector(P24)
+    # Equation 6 :Calculation of Θ_2_v and Φ- angle formed between the shoulder-wrist vector(P26)and the shoulder-elbow vector(P24)
     angle_phi = np.arccos((math.pow(tf.dse, 2) + math.pow(p26_norm, 2) - math.pow(tf.dew, 2)) / (2 * tf.dse * p26_norm))
     print('Angle phi :', angle_phi)
 
     ### Equation 7:
-    ### Function to calculate the angle between shoulder-wrist vector P26 and shoulder-elbow vector P24
+    # Function to calculate the angle between shoulder-wrist vector P26 and shoulder-elbow vector P24
     theta_2_virtual = np.arctan2(math.sqrt(math.pow(p26_xplane, 2) + math.pow(p26_yplane, 2)),
                                  p26_zplane) + GC4 * angle_phi
     print('theta_2_virtual :', theta_2_virtual * 180 / math.pi)
@@ -239,7 +246,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
         return None
     # print('theta_6:', theta_6 * 180 / math.pi)
 
-    # Eqution 24
+    # Equation 24
     f1 = GC6 * (Aw[2, 1] * np.sin(PSI) + Bw[2, 1] * np.cos(PSI) + Cw[2, 1])
     f2 = GC6 * (-Aw[2, 0] * np.sin(PSI) - Bw[2, 0] * np.cos(PSI) - Cw[2, 0])
     theta_7 = np.arctan2(f1, f2)
