@@ -19,6 +19,10 @@ d = [dbs, 0, dse, 0, dew, 0, dwf]
 a = [0, 0, 0, 0, 0, 0, 0]
 al = [(-math.pi / 2), (math.pi / 2), (math.pi / 2), (-math.pi / 2), (-math.pi / 2), (math.pi / 2), 0]
 
+##velocity profile in degree per second (changed for KUKA iiwa7 LBR R800)
+max_vel_profile = [98.0, 98.0, 100.0, 130.0, 140.0, 180.0, 180.0]
+
+
 # helper functions for direct_kinematics.py
 
 

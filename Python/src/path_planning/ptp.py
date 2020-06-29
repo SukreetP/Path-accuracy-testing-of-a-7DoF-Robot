@@ -1,14 +1,10 @@
 import numpy as np
 import math
-from decimal import Decimal
+from src.transformations import max_vel_profile
 
 ##acceleration_time  and step_time in second
 acc_time = 0.05
 step_time = 0.01
-
-##velocity profile in degree per second (changed for KUKA iiwa7 LBR R800)
-max_vel_profile = [98.0, 98.0, 100.0, 130.0, 140.0, 180.0, 180.0]
-
 
 def computeThetaPTPSync(t, start, end, vel, speed_plateau, tc, t_duration_max):
 
