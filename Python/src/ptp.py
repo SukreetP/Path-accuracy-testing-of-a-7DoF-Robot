@@ -222,13 +222,13 @@ def get_ptp_trajectory(start_cfg, end_cfg,sync):
                     ((abs(max_vel_profile[i])) <= (2 * abs(end[i] - start[i]) / t_duration_max))):
                 t_c = ((start[i] - end[i] + (max_vel_profile[i] * t_duration_max)) / max_vel_profile[i])
                 new_limit_acc[i] = (pow(max_vel_profile[i], 2) / (start[i] - end[i]) + (max_vel_profile[i] * t_duration_max))
-
-
+    solutions = np.ndarray([t_count_max,NUM_JOINTS])
     for i in range(t_count_max):
-        solutions = [theta[i][0], theta[i][1], theta[i][2], theta[i][3], theta[i][4], theta[i][5], theta[i][6]]
+        solutions[i]=[theta[i][0], theta[i][1], theta[i][2], theta[i][3], theta[i][4], theta[i][5], theta[i][6]]
         if i == t_count_max-1:
-            solutions = end
-        print(solutions)
+            solutions[i] = end
+    print(solutions)
+    print(np.ndarray.tolist(solutions))
 
 
 start = [0, 45, 0, 65, -160, 45, 85]
