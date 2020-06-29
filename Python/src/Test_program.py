@@ -9,7 +9,9 @@ Created on Fri May 15 18:11:39 2020
 #  closeness to singularity,
 #  closeness to limits.
 #  "backlash - If moving in one direction and same at the other direction 0 to 90 or 0 -270"
-# TODO : Cartesian spaces - separate the 3D space of the sensor in to quadrants.test along x axis and y axis.
+#  List of many results generated using multiple arm angles and GC parameters!!!
+
+# TODO : Cartesian spaces - separate the 3D space of the sensor in to quadrants. Test along x axis and y axis. Or
 
 # TODO : FOV = finding the volume of the sensor can give us almost similar output.
 
@@ -17,7 +19,9 @@ Created on Fri May 15 18:11:39 2020
 
 # TODO : Smoothness of trajectories - LIN, PTP, SPLINE movement with jerks or smooth.
 
-# TODO : Arm angle (Elbow position)
+# TODO : Arm angle (Elbow position) Specify the configurations with same arm angle.
+#  Test configuration => implementation of kuka sunrise
+#  Spline - ref manual kuka control points.
 
 import math
 import unittest

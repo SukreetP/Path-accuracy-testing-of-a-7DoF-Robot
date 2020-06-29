@@ -2,7 +2,6 @@ import math,cmath
 import numpy as np
 from numpy import linalg as la
 from src import transformations as tf
-from sklearn import preprocessing
 NUM_JOINTS = 7
 
 '''
@@ -133,7 +132,7 @@ def virtualAngles(p26, theta1, GC4):
     theta_3_virtual = 0
     print("Joint 3 virtual : ", theta_3_virtual)
 
-    r01_zplane = np.array([[-np.sin(theta1)], [np.cos(theta1)], [0]], np.float32)
+    r01_zplane = np.array([[0], [0], [1]], np.float32)
     # r01_zplane = tf.trMatrix(theta1,0)[0:3,2:3]
     print("Rotation matrix R01,z :")
     print(r01_zplane.flatten())
@@ -301,6 +300,7 @@ def pivotJoints(an, bn, cn, ad, bd, cd, GC2, GC6):
                 (at[i] + math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - ct[i]))
             psi_stationary_neg = 2 * np.arctan(
                 (at[i] - math.sqrt(math.pow(at[i], 2) + math.pow(bt[i], 2) - math.pow(ct[i], 2))) / (bt[i] - ct[i]))
+            print(psi_stationary_pos,psi_stationary_neg)
         elif jlimit_jsingularity < 0:
             print("Without Stationary Joints")
 
@@ -334,3 +334,8 @@ def psi_hinge(joint_limits, a, b, c):
     psi_m = 2 * np.arctan((a - math.sqrt(a ** 2 + b ** 2 - (c - np.cos(joint_limits)) ** 2)) / (
             np.cos(joint_limits) + b - c))
     return psi_p, psi_m
+
+def singularityCheck():
+    #Joint_2 , joint 2&4 ,joint 4 joint 4,6 joint 6
+    checkResults = True
+    return checkResults

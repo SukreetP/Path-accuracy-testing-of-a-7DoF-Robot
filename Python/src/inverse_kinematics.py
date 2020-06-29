@@ -1,9 +1,7 @@
 ### Inverse Kinematics of LBR iiwa7 R800
 import math,cmath
 import numpy as np
-from numpy import linalg as la
 from src import transformations as tf
-from sklearn import preprocessing
 
 '''Input: theta_2 or theta_4 or theta_6
    Output: GCK, either 1 or -1
@@ -92,9 +90,6 @@ class InverseKinematics:
             configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
 
         return configuration
-
-
-
 
 
 
