@@ -1,8 +1,5 @@
-import pytest
-import numpy
-import math,cmath
 from src import transformations as transform
-from src.inverse_kinematics import InverseKinematics
+from src.kinematics.inverse_kinematics import InverseKinematics
 
 
 cfg_test = [30,-45,60,75,-20,95,-80]

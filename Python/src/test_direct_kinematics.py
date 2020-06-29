@@ -1,8 +1,5 @@
-import pytest
-import numpy
-import math
 from src import transformations as transform
-from src.direct_kinematics import DirectKinematics
+from src.kinematics.direct_kinematics import DirectKinematics
 
 cfg_test = [30,-45,60,75,-20,95,-80]
 
