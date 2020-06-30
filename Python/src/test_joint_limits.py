@@ -1,4 +1,4 @@
-import random
+import random, math
 """
 Input_param: a1,a2...a7 are joint angles in degree..Obtained from functional_workspace module(functional_workspace.py)
 Output: True if value withing the range and False if value out of range
