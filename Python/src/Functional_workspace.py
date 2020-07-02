@@ -1,10 +1,15 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sun Jun 28 10:08:22 2020
+
 @author: Sukreet
 """
 import numpy as np
 import math
+import csv
 from mpl_toolkits.mplot3d import Axes3D
 import matplotlib.pyplot as plt
-    
+
 # Insertion of DH parameters
 a1 = 0
 a2 = 0
@@ -53,34 +58,36 @@ j7 = j7_min + (j7_max-j7_min)*np.random.rand(N,1)
 
 
 def transformation_matrix(a,b,c,d):
-    matrix = np.asarray([[math.cos(d), -(math.sin(d)*math.cos(b)),
+    matrix = np.array([[math.cos(d), -(math.sin(d)*math.cos(b)),
                                     math.sin(d)*math.sin(b), a*math.cos(b)],
                                    [math.sin(d), math.cos(d)*math.cos(b),
-                                    -(math.cos(d)*math.sin(b)), a*math.sin(b)],
+                                    -(math.cos(d)*math.sin(b)), a*math.sin(d)],
                                    [0, math.sin(b), math.cos(b), c],
                                    [0, 0, 0, 1]])
     return matrix
 
 fig = plt.figure()
 ax = fig.add_subplot(111, projection='3d')
+with open('working_coordinates.csv', 'w', newline='') as file:
 
-for i in range(1,N):
+    for i in range(1,N):
         
-    A1 = transformation_matrix(a1,alpha_1,d_1,j1[i])
-    A2 = transformation_matrix(a2,alpha_2,d_2,j2[i])
-    A3 = transformation_matrix(a3,alpha_3,d_3,j3[i])
-    A4 = transformation_matrix(a4,alpha_4,d_4,j4[i])
-    A5 = transformation_matrix(a5,alpha_5,d_5,j5[i])
-    A6 = transformation_matrix(a6,alpha_6,d_6,j6[i])
-    A7 = transformation_matrix(a7,alpha_7,d_7,j7[i])
-    matrix = A1*A2*A3*A4*A5
-    x = matrix[0,2]
-    y = matrix[1,2]
-    z = matrix[2,2]
-       
-    points = [x,y,z]
-    ax.scatter(x,y,z, c = 'r', marker = 'o')
-    print(points)
+        A1 = transformation_matrix(a1,alpha_1,d_1,j1[i])
+        A2 = transformation_matrix(a2,alpha_2,d_2,j2[i])
+        A3 = transformation_matrix(a3,alpha_3,d_3,j3[i])
+        A4 = transformation_matrix(a4,alpha_4,d_4,j4[i])
+        A5 = transformation_matrix(a5,alpha_5,d_5,j5[i])
+        A6 = transformation_matrix(a6,alpha_6,d_6,j6[i])
+        A7 = transformation_matrix(a7,alpha_7,d_7,j7[i])
+        matrix = A1 @ A2 @ A3 @ A4 @ A5 @ A6 @ A7
+        x = matrix[0,3]
+        y = matrix[1,3]
+        z = matrix[2,3]
     
-    
-#plt.show()
+        points = [x,y,z]
+        #print(points)
+        writer = csv.writer(file)
+        writer.writerow(points)
+        ax.scatter(x,y,z, cmap = 'tab10', marker = 'o')
+        
+plt.show()
