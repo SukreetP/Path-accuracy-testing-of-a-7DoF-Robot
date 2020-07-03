@@ -12,9 +12,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ad2e41a9-fe75-4c01-bd58-75bda3a74ef9" name="Default Changelist" comment="@Cecilben &#10;&#10;Created defination for equation (26) and (27) and (30)&#10;&#10;PROBLEM:1. Till now we were giving value of GC_k as 1 everywhere. We need to define it as in equation(2). It seems to be defined for joints 2,4 and 6. But not for 1,3,5,7&#10;2. For An,Bn,Cn, Ad,Bd, Cd and a,b,c, footnote makes not exact sense. I have taken b = 0 corresponding to Theta_4.&#10;3. K = 2 for joints 1,2 and 3 and k=6 for 5,6,7">
-      <change afterPath="$PROJECT_DIR$/Python/src/test_joint_limits.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Python/src/test_joint_limits.py" beforeDir="false" afterPath="$PROJECT_DIR$/Python/src/test_joint_limits.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

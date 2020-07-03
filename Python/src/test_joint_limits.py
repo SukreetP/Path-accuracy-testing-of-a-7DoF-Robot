@@ -60,10 +60,10 @@ A5 = joint_angles.pop(4)
 A6 = joint_angles.pop(5)
 A7 = joint_angles.pop(6)
 
-"""Test is divided into lower and upper limit for all the joints...For a particular joint, the range is randomized...Not sure if this is necessary at all"""
+"""Test is divided into lower and upper limit for all the joints at interval of 50 degress apart..."""
 
 def test_joint_limit1_lower(A1,A2,A3,A4,A5,A6,A7):
-    if a1 in random.randrange(-170,-120) and a2 in range(-120,121) and a3 in range(-170,171) and a4 in range(-120,121) and a5 in range(-170,171) and a6 in range(-120,121) and a7 in range(-175,176):
+    if a1 in range(-170,-120) and a2 in range(-120,121) and a3 in range(-170,171) and a4 in range(-120,121) and a5 in range(-170,171) and a6 in range(-120,121) and a7 in range(-175,176):
         #print "feasible"
         return True
     else:
@@ -71,7 +71,7 @@ def test_joint_limit1_lower(A1,A2,A3,A4,A5,A6,A7):
         return False
 
 def test_joint_limit1_upper(A1,A2,A3,A4,A5,A6,A7):
-    if a1 in random.randrange(120,170) and a2 in range(-120,121) and a3 in range(-170,171) and a4 in range(-120,121) and a5 in range(-170,171) and a6 in range(-120,121) and a7 in range(-175,176):
+    if a1 in range(120,170) and a2 in range(-120,121) and a3 in range(-170,171) and a4 in range(-120,121) and a5 in range(-170,171) and a6 in range(-120,121) and a7 in range(-175,176):
         #print "feasible"
         return True
     else:
@@ -80,7 +80,7 @@ def test_joint_limit1_upper(A1,A2,A3,A4,A5,A6,A7):
 
 
 def test_joint_limit2_lower(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, 171) and a2 in random.randrange(-120,-70) and a3 in range(-170, 171) and a4 in range(-120,
+    if a1 in range(-170, 171) and a2 in range(-120,-70) and a3 in range(-170, 171) and a4 in range(-120,
                                                                                                      121) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
@@ -91,7 +91,7 @@ def test_joint_limit2_lower(A1, A2, A3, A4, A5, A6, A7):
 
 
 def test_joint_limit2_upper(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, 171) and a2 in random.randrange(70, 121) and a3 in range(-170, 171) and a4 in range(-120,
+    if a1 in range(-170, 171) and a2 in range(70, 121) and a3 in range(-170, 171) and a4 in range(-120,
                                                                                                    121) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
@@ -101,7 +101,7 @@ def test_joint_limit2_upper(A1, A2, A3, A4, A5, A6, A7):
         return False
 
 def test_joint_limit3_lower(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, -171) and a2 in range(-120,121) and a3 in random.randrange(-170, -120) and a4 in range(-120,
+    if a1 in range(-170, 171) and a2 in range(-120,121) and a3 in range(-170, -120) and a4 in range(-120,
                                                                                                      121) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
@@ -112,7 +112,7 @@ def test_joint_limit3_lower(A1, A2, A3, A4, A5, A6, A7):
 
 
 def test_joint_limit3_upper(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in random.randrange(120, 171) and a4 in range(-120,
+    if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in range(120, 171) and a4 in range(-120,
                                                                                                    121) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
@@ -122,7 +122,7 @@ def test_joint_limit3_upper(A1, A2, A3, A4, A5, A6, A7):
         return False
 
 def test_joint_limit4_lower(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, -171) and a2 in range(-120,121) and a3 in range(-170, 170) and a4 in random.randrange(-120,
+    if a1 in range(-170, 171) and a2 in range(-120,121) and a3 in range(-170, 170) and a4 in range(-120,
                                                                                                      -70) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
@@ -133,7 +133,7 @@ def test_joint_limit4_lower(A1, A2, A3, A4, A5, A6, A7):
 
 
 def test_joint_limit4_upper(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in range(-170, 171) and a4 in random.randrange(70,
+    if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in range(-170, 171) and a4 in range(70,
                                                                                                    121) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
@@ -143,8 +143,8 @@ def test_joint_limit4_upper(A1, A2, A3, A4, A5, A6, A7):
         return False
 
 def test_joint_limit5_lower(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, -171) and a2 in range(-120,121) and a3 in range(-170, 170) and a4 in range(-120,
-                                                                                                     120) and a5 in random.randrange(
+    if a1 in range(-170, 171) and a2 in range(-120,121) and a3 in range(-170, 170) and a4 in range(-120,
+                                                                                                     120) and a5 in range(
             -170,-120) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
         return True
@@ -155,7 +155,7 @@ def test_joint_limit5_lower(A1, A2, A3, A4, A5, A6, A7):
 
 def test_joint_limit5_upper(A1, A2, A3, A4, A5, A6, A7):
     if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in range(-170, 171) and a4 in range(-120,
-                                                                                                   121) and a5 in random.randrange(
+                                                                                                   121) and a5 in range(
             120, 171) and a6 in range(-120, 121) and a7 in range(-175, 176):
         # print "feasible"
         return True
@@ -166,7 +166,7 @@ def test_joint_limit5_upper(A1, A2, A3, A4, A5, A6, A7):
 def test_joint_limit6_lower(A1, A2, A3, A4, A5, A6, A7):
     if a1 in range(-170, -171) and a2 in range(-120,121) and a3 in range(-170, 170) and a4 in range(-120,
                                                                                                      120) and a5 in range(
-            -170,170) and a6 in random.randrange(-120, -70) and a7 in range(-175, 176):
+            -170,170) and a6 in range(-120, -70) and a7 in range(-175, 176):
         # print "feasible"
         return True
     else:
@@ -177,7 +177,7 @@ def test_joint_limit6_lower(A1, A2, A3, A4, A5, A6, A7):
 def test_joint_limit6_upper(A1, A2, A3, A4, A5, A6, A7):
     if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in range(-170, 171) and a4 in range(-120,
                                                                                                    121) and a5 in range(
-            -170, 171) and a6 in random.randrange(70, 121) and a7 in range(-175, 176):
+            -170, 171) and a6 in range(70, 121) and a7 in range(-175, 176):
         # print "feasible"
         return True
     else:
@@ -185,9 +185,9 @@ def test_joint_limit6_upper(A1, A2, A3, A4, A5, A6, A7):
         return False
 
 def test_joint_limit7_lower(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, -171) and a2 in range(-120,121) and a3 in range(-170, -125) and a4 in range(-120,
+    if a1 in range(-170, 171) and a2 in range(-120,121) and a3 in range(-170, -125) and a4 in range(-120,
                                                                                                      120) and a5 in range(
-            -170,170) and a6 in range(-120, 120) and a7 in random.randrange(-175, 176):
+            -170,170) and a6 in range(-120, 120) and a7 in range(-175, 176):
         # print "feasible"
         return True
     else:
@@ -196,7 +196,7 @@ def test_joint_limit7_lower(A1, A2, A3, A4, A5, A6, A7):
 
 
 def test_joint_limit7_upper(A1, A2, A3, A4, A5, A6, A7):
-    if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in random.randrange(-170, 171) and a4 in range(-120,
+    if a1 in range(-170, 171) and a2 in range(-120, 121) and a3 in range(-170, 171) and a4 in range(-120,
                                                                                                    121) and a5 in range(
             -170, 171) and a6 in range(-120, 121) and a7 in range(125, 176):
         # print "feasible"
