@@ -32,7 +32,7 @@ class InverseKinematics:
         GC4 = global_coordinate(self.gc[1])
         GC6 = global_coordinate(self.gc[2])
 
-        print(GC2, GC4, GC6)
+        print("GC parameters :  \n",GC2, GC4, GC6)
         #print(self.theta)
 
         # p07 is the position coordinates x,y,z as column vector
