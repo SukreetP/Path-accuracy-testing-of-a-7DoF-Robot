@@ -4,8 +4,6 @@ import numpy as np
 import PyKDL
 from scipy.spatial.transform import Rotation as SciRot
 from scipy.spatial.transform import Slerp
-from AxisTrajectoryGenerator import AxisTrajectoryGenerator
-from CartesianTrajectoryGenerator import CartesianTrajectoryGenerator
 from KdlHelpers import *
 
 def ptp(self, dest_frame, speed=1.0):

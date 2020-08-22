@@ -123,7 +123,7 @@ def pos(tmatrix):
 # helper functions for inverse_kinematics.py
 
 
-def virtualAngles(p26, theta1, GC4):
+def virtualAngles(p26, GC4):
     p26_norm = la.norm(p26)
     print("p26_norm : ", p26_norm)
     # print((p26_norm*p26_norm -(tf.dse*tf.dse)-(tf.dew*tf.dew))/(2*tf.dew*tf.dse))
@@ -257,6 +257,10 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
         print("No solution exists within the limits")
         return None
     # print('theta_7:',  theta_7* 180 / math.pi)
+
+    if ((theta_6==0 and (theta_5 == 90 or theta_5==-90 or theta_4==90) or (theta_2==0 and (theta_3==+90 or theta_3 == 90)))):
+        print("Singularity")
+        return None
     theta = np.asarray([theta_1, theta_2, theta_3, theta_4, theta_5, theta_6, theta_7])
     print(theta * 180 / math.pi)
     return theta

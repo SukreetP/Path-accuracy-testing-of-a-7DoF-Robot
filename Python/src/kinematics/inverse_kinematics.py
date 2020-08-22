@@ -9,14 +9,13 @@ from src import transformations as tf
 
 
 # modified for testing test_inverse_kinematics.py
-def global_coordinate(theta,g):
+def global_coordinate(g):
     return g
 
 
 class InverseKinematics:
     # Creates constructor for class object
-    def __init__(self, x,y,z, a,b,c,gc, theta,psi):
-        self.theta = theta
+    def __init__(self, x,y,z, a,b,c,gc,psi):
         self.x = x
         self.y = y
         self.z = z
@@ -29,11 +28,13 @@ class InverseKinematics:
 
     def inverseKinematics(self):
         # modified for testing test_inverse_kinematics.py
-        GC2 = global_coordinate(self.theta[1], self.gc[0])
-        GC4 = global_coordinate(self.theta[3], self.gc[1])
-        GC6 = global_coordinate(self.theta[5], self.gc[2])
+        GC2 = global_coordinate(self.gc[0])
+        GC4 = global_coordinate(self.gc[1])
+        GC6 = global_coordinate(self.gc[2])
+
         print(GC2, GC4, GC6)
-        print(self.theta)
+        #print(self.theta)
+
         # p07 is the position coordinates x,y,z as column vector
         p07 = np.array([[self.x], [self.y], [self.z]])
         print("p07:\n", p07)
@@ -42,10 +43,10 @@ class InverseKinematics:
         r07 = tf.euler2rot([self.a, self.b, self.c])
         print("r07 Euler Rotation:\n", r07)
 
-        t0_7 = tf.homogeneousTMatrix(self.theta)
+        #t0_7 = tf.homogeneousTMatrix(self.theta)
 
-        r07 = tf.tr2rot(t0_7)
-        print("r07 :\n", r07)
+        #r07 = tf.tr2rot(t0_7)
+        #print("r07 :\n", r07)
 
         ###Parameter to compute inverse kinematics
         base = np.array([[0, 0, tf.dbs]])
@@ -63,7 +64,7 @@ class InverseKinematics:
         p26 = np.asarray(p07 - p02 - np.matmul(r07, p67))
         print("p26:", p26)
 
-        v_Th = tf.virtualAngles(p26, self.theta[0], GC4)
+        v_Th = tf.virtualAngles(p26, GC4)
         print('Virtual Angles:', v_Th * 180 / math.pi)
         virtual_theta = v_Th.tolist()
         print(virtual_theta)
