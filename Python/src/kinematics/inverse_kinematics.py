@@ -7,6 +7,8 @@ from src import transformations as tf
    Output: GCK, either 1 or -1
 '''
 
+#TODO : S & T configurations
+
 
 # modified for testing test_inverse_kinematics.py
 def global_coordinate(g):
