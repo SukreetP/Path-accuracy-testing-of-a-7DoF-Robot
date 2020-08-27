@@ -32,16 +32,16 @@ class InverseKinematics:
         GC4 = global_coordinate(self.gc[1])
         GC6 = global_coordinate(self.gc[2])
 
-        print("GC parameters :  \n",GC2, GC4, GC6)
+        #print("GC parameters :  \n",GC2, GC4, GC6)
         #print(self.theta)
 
         # p07 is the position coordinates x,y,z as column vector
         p07 = np.array([[self.x], [self.y], [self.z]])
-        print("p07:\n", p07)
+        #print("p07:\n", p07)
 
         ###r07 is the rotation matrix from euler angles a,b,c
         r07 = tf.euler2rot([self.a, self.b, self.c])
-        print("r07 Euler Rotation:\n", r07)
+        #print("r07 Euler Rotation:\n", r07)
 
         #t0_7 = tf.homogeneousTMatrix(self.theta)
 
@@ -62,39 +62,38 @@ class InverseKinematics:
 
         # Equation 3
         p26 = np.asarray(p07 - p02 - np.matmul(r07, p67))
-        print("p26:", p26)
+        #print("p26:", p26)
 
         v_Th = tf.virtualAngles(p26, GC4)
-        print('Virtual Angles:', v_Th * 180 / math.pi)
+        #print('Virtual Angles:', v_Th * 180 / math.pi)
         virtual_theta = v_Th.tolist()
-        print(virtual_theta)
-        print(type(virtual_theta))
+        #print(virtual_theta)
+        #print(type(virtual_theta))
 
         #PSI = [0, 90 * math.pi / 180, -90 * math.pi / 180]
 
         As, Bs, Cs, Aw, Bw, Cw = tf.auxillaryM(virtual_theta, p26, r07)
         tf.limitSingularities(As, Bs, Cs, Aw, Bw, Cw, GC2, GC6)
 
-        # modified for testing test_inverse_kinematics.py
+        # Modified for testing test_inverse_kinematics.py
         print("PSI = ", self.psi)
         # modified for testing test_inverse_kinematics.py
         joint_angles = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw,self.psi * math.pi / 180, GC2, GC6)
 
-        # for PSI in range(-180, 180, 1):
-        # print("PSI = ", PSI)
-        # configuration = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI * math.pi / 180, GC2, GC6)
-        # return configuration
-
-        if joint_angles is None:
-            configuration = "No solution exists within the limits"
-        else:
-            configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
-
+        # Configurations are generated for PSI values of -pi to pi
+        for PSI in range(-180, 180, 1):
+            print("PSI = ", PSI)
+            joint_angles = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI * math.pi / 180, GC2, GC6)
+            if joint_angles is None:
+                configuration = "No solution exists within the limits"
+            else:
+                configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
         return configuration
 
 
 
 
-
+conf = InverseKinematics(-299.08957306, -542.70041488, 678.83033423, 0.02228755, -0.32473277, 0.09474228,[1,1,1],0.09472)
+conf.inverseKinematics()
 
 

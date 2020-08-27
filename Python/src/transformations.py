@@ -208,7 +208,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     a2 = GC2 * (As[0, 1] * np.sin(PSI) + Bs[0, 1] * np.cos(PSI) + Cs[0, 1])
     theta_1 = np.arctan2(a1, a2)
     if theta_1 * 180 / math.pi > 170 or theta_1 * 180 / math.pi < -170:
-        print("No solution exists within the limits")
+        #print("No solution exists within the limits")
         return None
     # print('theta_1:',theta_1*180/math.pi)
 
@@ -216,7 +216,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     # print('theta_2_arcos_input:', b1)
     theta_2 = GC2 * np.arccos(b1)
     if theta_2 * 180 / math.pi > 120 or theta_2 * 180 / math.pi < -120:
-        print("No solution exists within the limits")
+        #print("No solution exists within the limits")
         return None
     # print('theta_2:', theta_2 * 180 / math.pi)
 
@@ -224,7 +224,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     c2 = GC2 * (-As[2, 0] * np.sin(PSI) - Bs[2, 0] * np.cos(PSI) - Cs[2, 0])
     theta_3 = np.arctan2(c1, c2)
     if theta_3 * 180 / math.pi > 170 or theta_3 * 180 / math.pi < -170:
-        print("No solution exists within the limits")
+        #print("No solution exists within the limits")
         return None
     # print('theta_3:', theta_3 * 180 / math.pi)
 
@@ -236,7 +236,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     d2 = GC6 * (Aw[0, 2] * np.sin(PSI) + Bw[0, 2] * np.cos(PSI) + Cw[0, 2])
     theta_5 = np.arctan2(d1, d2)
     if theta_5 * 180 / math.pi > 170 or theta_5 * 180 / math.pi < -170:
-        print("No solution exists within the limits")
+        #print("No solution exists within the limits")
         return None
     # print('theta_5:', theta_5 * 180 / math.pi)
 
@@ -245,7 +245,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     # print('theta_2_arcos_input:', e1)
     theta_6 = GC6 * np.arccos(e1)
     if theta_6 * 180 / math.pi > 120 or theta_6 * 180 / math.pi < -120:
-        print("No solution exists within the limits")
+        #print("No solution exists within the limits")
         return None
     # print('theta_6:', theta_6 * 180 / math.pi)
 
@@ -254,11 +254,11 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     f2 = GC6 * (-Aw[2, 0] * np.sin(PSI) - Bw[2, 0] * np.cos(PSI) - Cw[2, 0])
     theta_7 = np.arctan2(f1, f2)
     if theta_7 * 180 / math.pi > 175 or theta_7 * 180 / math.pi < -175:
-        print("No solution exists within the limits")
+        #print("No solution exists within the limits")
         return None
     # print('theta_7:',  theta_7* 180 / math.pi)
 
-    if ((theta_6==0 and (theta_5 == 90 or theta_5==-90 or theta_4==90) or (theta_2==0 and (theta_3==+90 or theta_3 == 90)))):
+    if theta_6==0 and (theta_5 == 90 or theta_5 == -90 or theta_4 == 90) or (theta_2 == 0 and (theta_3 == +90 or theta_3 == 90)):
         print("Singularity")
         return None
     theta = np.asarray([theta_1, theta_2, theta_3, theta_4, theta_5, theta_6, theta_7])

@@ -33,7 +33,7 @@ from src.transformations import pos
 
 # from inverse_kinematics import global_coordinate
 # from inverse_kinematics import jointAngles
-# from inverse_kinematics import inverseKinematics
+from src import inverseKinematics
 
 
 # Input joint angles
@@ -65,8 +65,8 @@ print("\n Position_&_Orientation \n", s)
 # Psi_value = float(input("Enter Psi value : "))
 # print(Psi_value)
 
-# inverseKinematics(-299.08957306,-542.70041488,678.83033423,0.02228755,-0.32473277,0.09474228, arr)
-# print(inverseKinematics)
+inverseKinematics(-299.08957306,-542.70041488,678.83033423,0.02228755,-0.32473277,0.09474228, arr)
+print(inverseKinematics)
 
 Resulting_matrix = np.array([[9.43500000e-01, -1.01700000e-01, -3.15400000e-01, -2.99089600e+02],
                              [8.97000000e-02, 9.94600000e-01, -5.24000000e-02, -5.42700400e+02],
