@@ -347,3 +347,15 @@ def singularityCheck():
     #Joint_2 , joint 2&4 ,joint 4 joint 4,6 joint 6
     checkResults = True
     return checkResults
+
+def lookat(new_pos,camera_pos,up_vec):
+    # camera_pos is the target position and up vector is the initial positioning of Z axis of camera_pos
+    # new_pos is the generated position xyz with in the region of camera fov
+
+    z = la.norm(camera_pos-new_pos)
+    x = la.norm(np.cross(up_vec,z))
+    y = np.cross(z,x)
+
+    rot_matrix = [x,y,z]
+
+    return rot_matrix
