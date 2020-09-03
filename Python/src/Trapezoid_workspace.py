@@ -12,7 +12,7 @@ N = 100
 #Vetrices of the trapezoid according to given measurements and units are in mm
 P1 = np.array([0,0,0])
 P2 = np.array([521,0,0])
-P3 = np.array([-521,-5210])
+P3 = np.array([-521,-521,0])
 P4 = np.array([0,-521,0])
 P5 = np.array([1757,1757,5648])
 P6 = np.array([-1757,1757,5648])
