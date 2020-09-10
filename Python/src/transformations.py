@@ -230,6 +230,9 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
 
     theta_4 = v_Th[3]
     # print('theta_4', theta_4 * 180 / math.pi)
+    if theta_4 * 180 / math.pi > 120 or theta_4 * 180 / math.pi < -120:
+        #print("No solution exists within the limits")
+        return None
 
     # Equation 22
     d1 = GC6 * (Aw[1, 2] * np.sin(PSI) + Bw[1, 2] * np.cos(PSI) + Cw[1, 2])
@@ -312,7 +315,7 @@ def pivotJoints(an, bn, cn, ad, bd, cd, GC2, GC6):
         elif jlimit_jsingularity < 0:
             print("Without Stationary Joints")
 
-        Ulimit = [170, 120, 170, 120, 175]
+        Ulimit = [170, 120, 170, 120,170, 175]
         Llimit = [-170, -120, -170, -120, -170, -120, -175]
         # Determine phi value based on joint limits
         test_u.append(psi_pivot(Ulimit[i], an[i], bn[i], cn[i], ad[i], bd[i], cd[i], GC2))
