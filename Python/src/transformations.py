@@ -369,5 +369,3 @@ def lookat(new_pos, camera_pos, up_vec):
     m[-1, -1] = 1.0
 
     return m
-
-    return rot_matrix
