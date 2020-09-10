@@ -351,14 +351,24 @@ def singularityCheck():
     checkResults = True
     return checkResults
 
-def lookat(new_pos,camera_pos,up_vec):
+def lookat(new_pos, camera_pos, up_vec):
+
     # camera_pos is the target position and up vector is the initial positioning of Z axis of camera_pos
     # new_pos is the generated position xyz with in the region of camera fov
 
-    z = la.norm(camera_pos-new_pos)
-    x = la.norm(np.cross(up_vec,z))
-    y = np.cross(z,x)
+    f = (camera_pos - new_pos);
+    f = f / la.norm(f)
+    s = np.cross(f, up_vec);
+    s = s / la.norm(s)
+    u = np.cross(s, f);
+    u = u / la.norm(u)
 
-    rot_matrix = [x,y,z]
+    m = np.zeros((4, 4))
+    m[0, :-1] = s
+    m[1, :-1] = u
+    m[2, :-1] = -f
+    m[-1, -1] = 1.0
+
+    return m
 
     return rot_matrix

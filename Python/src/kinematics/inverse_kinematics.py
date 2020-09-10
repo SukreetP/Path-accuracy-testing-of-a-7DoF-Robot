@@ -90,6 +90,7 @@ class InverseKinematics:
                 configuration = "No solution exists within the limits"
             else:
                 configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
+
         return configuration
 
 
