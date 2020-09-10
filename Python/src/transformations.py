@@ -355,12 +355,11 @@ def lookat(new_pos, camera_pos, up_vec):
 
     # camera_pos is the target position and up vector is the initial positioning of Z axis of camera_pos
     # new_pos is the generated position xyz with in the region of camera fov
-
-    f = (camera_pos - new_pos);
+    f = (camera_pos - new_pos)
     f = f / la.norm(f)
-    s = np.cross(f, up_vec);
+    s = np.cross(f, up_vec)
     s = s / la.norm(s)
-    u = np.cross(s, f);
+    u = np.cross(s, f)
     u = u / la.norm(u)
 
     m = np.zeros((4, 4))
