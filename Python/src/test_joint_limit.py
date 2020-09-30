@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Input: Each element(joint angle) is poped out from the List with configuration eg: [A1,A2,A3,A4,A5,A6,A7]
+Input:1. Each element(joint angle) is poped out from the List with configuration eg: [A1,A2,A3,A4,A5,A6,A7]
+	2. Input configuration/list has to be already passed through IKT for singularity check
 Output: Dictionary with pair of Configuration list and tag for test for positive, mid or negative range of joint limit eg :{A1_pos_test : [A1,A2,...A7]}
 Test/Function: Particular joint angle say A1 is passed through test_A1_pos(), test_A2_mid and test_A3_neg. The joint angle if satisfies the test is used to create a list of configuartion eg. [A1,A2...A7] 
 
