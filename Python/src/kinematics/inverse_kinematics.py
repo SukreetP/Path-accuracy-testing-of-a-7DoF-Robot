@@ -78,7 +78,7 @@ class InverseKinematics:
         tf.limitSingularities(As, Bs, Cs, Aw, Bw, Cw, GC2, GC6)
 
         # Modified for testing test_inverse_kinematics.py
-        print("PSI = ", self.psi)
+        print("PSI = ", math.degrees(self.psi))
         # modified for testing test_inverse_kinematics.py
         joint_angles = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw,self.psi * math.pi / 180, GC2, GC6)
 
@@ -89,14 +89,16 @@ class InverseKinematics:
             if joint_angles is None:
                 configuration = "No solution exists within the limits"
             else:
-                configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
-
+                #configuration = [round(math.degrees(joint_angles[0]),4), round(math.degrees(joint_angles[1]),4), round(math.degrees(joint_angles[2]),4), round(math.degrees(joint_angles[3]),4), round(math.degrees(joint_angles[4]),4),round(math.degrees(joint_angles[5]),4), round(math.degrees(joint_angles[6]),4)]
+                configuration = [round((joint_angles[0]),4), round((joint_angles[1]), 4),
+                                 round((joint_angles[2]), 4), round((joint_angles[3]), 4),
+                                 round((joint_angles[4]), 4), round((joint_angles[5]), 4),
+                                 round((joint_angles[6]), 4)]
         return configuration
 
 
 
 
-conf = InverseKinematics(-299.08957306, -542.70041488, 678.83033423, 0.02228755, -0.32473277, 0.09474228,[1,1,1],0.09472)
+conf = InverseKinematics(0.228047,0.29869,0.945831,11.39644,-0.92213,-4.02718,[1,1,1],0.09472)
 conf.inverseKinematics()
-
-
+print(tf.rot2euler(tf.lookat(np.array([400, 240, 700]),np.array([2500,0,1000]),np.array([0,1,0]))))

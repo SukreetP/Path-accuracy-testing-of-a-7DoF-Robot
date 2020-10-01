@@ -265,7 +265,7 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
         print("Singularity")
         return None
     theta = np.asarray([theta_1, theta_2, theta_3, theta_4, theta_5, theta_6, theta_7])
-    print(theta * 180 / math.pi)
+    print(theta)
     return theta
 
 
@@ -355,6 +355,7 @@ def lookat(new_pos, camera_pos, up_vec):
 
     # camera_pos is the target position and up vector is the initial positioning of Z axis of camera_pos
     # new_pos is the generated position xyz with in the region of camera fov
+
     f = (camera_pos - new_pos)
     f = f / la.norm(f)
     s = np.cross(f, up_vec)
