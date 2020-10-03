@@ -9,13 +9,13 @@ import numpy as np
 import random
 import math
 
-n = 100
-radius = 100
+n = 800
+radius = 800
 
 for x in range(1,n):
     cartesian_points = np.array([0,0,0])
     
-    x = random.uniform(-100,n)
+    x = random.uniform(-800,0)
     y = random.uniform(0,n)
     z = random.uniform(0,n)
     
