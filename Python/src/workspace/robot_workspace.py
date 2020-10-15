@@ -1,14 +1,13 @@
 import csv
-import random
 import math
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import axes3d
 import numpy as np
 from src.kinematics.inverse_kinematics import InverseKinematics
 import src.transformations as tf
 import time
 start = time.process_time()
-# your code here
+
+
 #TODO: check points are with in the trapezoid volume
 #Plan of action : DO a clockwise rotation along x axis and
 # then a clockwise rotation along z axis.
@@ -74,5 +73,5 @@ with open('joint_01.csv', 'w', newline='') as csvfile:
     config_writer = csv.writer(csvfile, delimiter=',',
                             quotechar='|', quoting=csv.QUOTE_MINIMAL)
     config_writer.writerows([["X", "Y", "Z","Alpha", "Beta", "Gamma","PSI", "A1", "A2","A3", "A4", "A5","A6", "A7"]])
-    config_writer.writerows(configuration_list)
+    config_writer.writerows(configuration_list[1:])
 print(time.process_time() - start)
