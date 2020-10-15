@@ -1,8 +1,10 @@
 ### Inverse Kinematics of LBR iiwa7 R800
 import math,cmath
 import numpy as np
-from src import transformations as tf
+from numpy.core._multiarray_umath import ndarray
 
+from src import transformations as tf
+import csv
 '''Input: theta_2 or theta_4 or theta_6
    Output: GCK, either 1 or -1
 '''
@@ -17,7 +19,7 @@ def global_coordinate(g):
 
 class InverseKinematics:
     # Creates constructor for class object
-    def __init__(self, x,y,z, a,b,c,gc,psi):
+    def __init__(self,x,y,z, a,b,c,gc,psi):
         self.x = x
         self.y = y
         self.z = z
@@ -30,6 +32,8 @@ class InverseKinematics:
 
     def inverseKinematics(self):
         # modified for testing test_inverse_kinematics.py
+        set_of_config = np.array(
+            [["X", "Y", "Z", "Alpha", "Beta", "Gamma", "PSI", "A1", "A2", "A3", "A4", "A5", "A6", "A7"]])
         GC2 = global_coordinate(self.gc[0])
         GC4 = global_coordinate(self.gc[1])
         GC6 = global_coordinate(self.gc[2])
@@ -75,16 +79,15 @@ class InverseKinematics:
         #PSI = [0, 90 * math.pi / 180, -90 * math.pi / 180]
 
         As, Bs, Cs, Aw, Bw, Cw = tf.auxillaryM(virtual_theta, p26, r07)
-        tf.limitSingularities(As, Bs, Cs, Aw, Bw, Cw, GC2, GC6)
+        #tf.limitSingularities(As, Bs, Cs, Aw, Bw, Cw, GC2, GC6)
 
         # Modified for testing test_inverse_kinematics.py
-        print("PSI = ", math.degrees(self.psi))
+        #print("PSI = ", math.degrees(self.psi))
         # modified for testing test_inverse_kinematics.py
-        joint_angles = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw,self.psi * math.pi / 180, GC2, GC6)
+        #joint_angles = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw,self.psi * math.pi / 180, GC2, GC6)
 
         # Configurations are generated for PSI values of -pi to pi
         for PSI in range(-180, 180, 1):
-            print("PSI = ", PSI)
             joint_angles = tf.jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI * math.pi / 180, GC2, GC6)
             if joint_angles is None:
                 configuration = "No solution exists within the limits"
@@ -94,11 +97,7 @@ class InverseKinematics:
                                  round((joint_angles[2]), 4), round((joint_angles[3]), 4),
                                  round((joint_angles[4]), 4), round((joint_angles[5]), 4),
                                  round((joint_angles[6]), 4)]
-        return configuration
-
-
-
-
-conf = InverseKinematics(0.228047,0.29869,0.945831,11.39644,-0.92213,-4.02718,[1,1,1],0.09472)
-conf.inverseKinematics()
-print(tf.rot2euler(tf.lookat(np.array([400, 240, 700]),np.array([2500,0,1000]),np.array([0,1,0]))))
+                current_config = np.concatenate((np.array((self.x, self.y, self.z, self.a, self.b, self.c, PSI)), configuration))
+                set_of_config = np.vstack((set_of_config, current_config))
+        #print(set_of_config)
+        return set_of_config[1:]

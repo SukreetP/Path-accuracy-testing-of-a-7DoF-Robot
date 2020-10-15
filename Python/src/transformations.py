@@ -125,24 +125,24 @@ def pos(tmatrix):
 
 def virtualAngles(p26, GC4):
     p26_norm = la.norm(p26)
-    print("p26_norm : ", p26_norm)
+    #print("p26_norm : ", p26_norm)
     # print((p26_norm*p26_norm -(tf.dse*tf.dse)-(tf.dew*tf.dew))/(2*tf.dew*tf.dse))
     # Function to calculate joint angle 4_virtual
     theta_4_virtual = GC4 * (np.arccos((p26_norm * p26_norm - (tf.dse * dse) - (dew * dew)) / (2 * dew * dse)))
     theta_4_virtual_degrees = math.degrees(theta_4_virtual)
-    print("Joint angle 4 virtual in degrees", theta_4_virtual_degrees)
+    #print("Joint angle 4 virtual in degrees", theta_4_virtual_degrees)
 
     #  theta_3_virtual is zero because shoulder-elbow vector and wrist-elbow vector are aligned in the same xy-plane.
     theta_3_virtual = 0
-    print("Joint 3 virtual : ", theta_3_virtual)
+    #print("Joint 3 virtual : ", theta_3_virtual)
 
     r01_zplane = np.array([[0], [0], [1]], np.float32)
     # r01_zplane = tf.trMatrix(theta1,0)[0:3,2:3]
-    print("Rotation matrix R01,z :")
-    print(r01_zplane.flatten())
+    #print("Rotation matrix R01,z :")
+    #print(r01_zplane.flatten())
 
     p26xr01_zplane = np.cross(p26.flatten(), r01_zplane.flatten())
-    print("p26xr01_zplane : \n", p26xr01_zplane)
+    #print("p26xr01_zplane : \n", p26xr01_zplane)
     # x and y component of p26
     p26_xplane = p26[0]
     p26_yplane = p26[1]
@@ -152,17 +152,17 @@ def virtualAngles(p26, GC4):
         theta_1_virtual = np.arctan2(p26_yplane, p26_xplane)
     elif la.norm(p26xr01_zplane) == 0:
         theta_1_virtual = 0
-    print("theta_1_virtual :", theta_1_virtual * 180 / math.pi)
+    #print("theta_1_virtual :", theta_1_virtual * 180 / math.pi)
 
     # Equation 6 :Calculation of Θ_2_v and Φ- angle formed between the shoulder-wrist vector(P26)and the shoulder-elbow vector(P24)
     angle_phi = np.arccos((math.pow(tf.dse, 2) + math.pow(p26_norm, 2) - math.pow(tf.dew, 2)) / (2 * tf.dse * p26_norm))
-    print('Angle phi :', angle_phi)
+    #print('Angle phi :', angle_phi)
 
     ### Equation 7:
     # Function to calculate the angle between shoulder-wrist vector P26 and shoulder-elbow vector P24
     theta_2_virtual = np.arctan2(math.sqrt(math.pow(p26_xplane, 2) + math.pow(p26_yplane, 2)),
                                  p26_zplane) + GC4 * angle_phi
-    print('theta_2_virtual :', theta_2_virtual * 180 / math.pi)
+    #print('theta_2_virtual :', theta_2_virtual * 180 / math.pi)
 
     virtualTheta = np.asarray([theta_1_virtual, theta_2_virtual, theta_3_virtual, theta_4_virtual], np.float32)
     return virtualTheta
@@ -171,34 +171,34 @@ def virtualAngles(p26, GC4):
 def auxillaryM(virtualTheta,p26,r07):
     # p26_unit = np.asarray(preprocessor.normalize(p26.T, norm='l2')  #unit =/= normalization. To find a unit vector you need: p26/p26_norm
     p26_unit = p26 / la.norm(p26)
-    print('p26_unit : ', p26_unit)
+    #print('p26_unit : ', p26_unit)
     p26_skew = skewSym(p26_unit.flatten())
-    print("p26_skew : \n", p26_skew)
+    #print("p26_skew : \n", p26_skew)
     tv03 = homogeneousTMatrix(virtualTheta[0:3])
-    print("Tv03 \n", tv03)
+    #print("Tv03 \n", tv03)
     rv03 = tf.tr2rot(tv03)
-    print("Rv03 \n", rv03)
+    #print("Rv03 \n", rv03)
 
     As = np.matmul(p26_skew, rv03)
     Bs = np.matmul(-(np.matmul(p26_skew, p26_skew)), rv03)
     Cs = np.matmul(np.matmul(p26_unit, p26_unit.T), rv03)
 
-    print("As : \n", As)
-    print("Bs : \n", Bs)
-    print("Cs : \n", Cs)
+    #print("As : \n", As)
+    #print("Bs : \n", Bs)
+    #print("Cs : \n", Cs)
 
     tv34 = tf.trMatrix(virtualTheta[3], 3)
     r34 = tf.tr2rot(tv34)
-    print('R34:\n', r34)
+    #print('R34:\n', r34)
 
 # # Equation 20
     Aw = np.matmul(np.matmul(r34.T, As.T), r07)
     Bw = np.matmul(np.matmul(r34.T, Bs.T), r07)
     Cw = np.matmul(np.matmul(r34.T, Cs.T), r07)
 
-    print("Aw : \n", Aw)
-    print("Bw : \n", Bw)
-    print("Cw : \n", Cw)
+    #print("Aw : \n", Aw)
+    #print("Bw : \n", Bw)
+    #print("Cw : \n", Cw)
 
     return As, Bs, Cs, Aw, Bw, Cw
 
@@ -262,10 +262,11 @@ def jointAngles(v_Th, As, Bs, Cs, Aw, Bw, Cw, PSI, GC2, GC6):
     # print('theta_7:',  theta_7* 180 / math.pi)
 
     if theta_6==0 and (theta_5 == 90 or theta_5 == -90 or theta_4 == 90) or (theta_2 == 0 and (theta_3 == +90 or theta_3 == 90)):
-        print("Singularity")
+        #print("Singularity")
         return None
     theta = np.asarray([theta_1, theta_2, theta_3, theta_4, theta_5, theta_6, theta_7])
-    print(theta)
+    #print("PSI = ", PSI)
+    #print(theta)
     return theta
 
 
