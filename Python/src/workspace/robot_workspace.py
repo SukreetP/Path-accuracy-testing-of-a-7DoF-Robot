@@ -1,20 +1,20 @@
 import csv
 import math
 import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import axes3d
 import numpy as np
 from src.kinematics.inverse_kinematics import InverseKinematics
 import src.transformations as tf
 import time
 start = time.process_time()
-
+print(start)
 
 #TODO: check points are with in the trapezoid volume
 #Plan of action : DO a clockwise rotation along x axis and
 # then a clockwise rotation along z axis.
 # Approximate Translation along y axis in negative direction
 
-#Below are three lists for x,y,z
-
+#Below are lists for storing x,y,z,a,b,c
 x = []
 y = []
 z = []
@@ -22,6 +22,7 @@ alpha = []
 beta = []
 gamma = []
 configuration_list = np.zeros([1,14])
+
 # Using spherical coordinate system to generate points.
 #
 # n is the distance from the origin
@@ -54,24 +55,28 @@ Alpha = np.array(alpha,np.float)
 Beta = np.array(beta,np.float)
 Gamma = np.array(gamma,np.float)
 
-cartesian = np.column_stack((X,Y,Z,Alpha,Beta,Gamma))
+
+cartesian_SixDpos = np.column_stack((X,Y,Z,Alpha,Beta,Gamma))
+
 # A view of generated points
 fig = plt.figure()
 ax = fig.add_subplot(111, projection='3d')
-#ax.plot_trisurf(X, Y, Z, color='white', edgecolors='grey', alpha=0.9)
 ax.scatter3D(X, Y, Z, c='grey')
 plt.show()
 
 
-# Implement the look up function for each point
-for x_1,y_1,z_1,a,b,c in cartesian:
+# Implement the look up function for each point and store it in a configuration list
+
+for x_1,y_1,z_1,a,b,c in cartesian_SixDpos:
     conf = InverseKinematics(x_1,y_1,z_1,a,b,c,[1,1,1],0)
     configuration_list = np.vstack((configuration_list,conf.inverseKinematics()))
 
-with open('joint_01.csv', 'w', newline='') as csvfile:
-    print("Writing the file")
+with open('joint.csv', 'w', newline='') as csvfile:
+    print("Created a file and writing the data")
     config_writer = csv.writer(csvfile, delimiter=',',
                             quotechar='|', quoting=csv.QUOTE_MINIMAL)
     config_writer.writerows([["X", "Y", "Z","Alpha", "Beta", "Gamma","PSI", "A1", "A2","A3", "A4", "A5","A6", "A7"]])
     config_writer.writerows(configuration_list[1:])
-print(time.process_time() - start)
+    print("Finished writing")
+
+print((time.process_time()-start))
