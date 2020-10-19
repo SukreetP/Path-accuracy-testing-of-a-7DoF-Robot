@@ -10,6 +10,7 @@ start = time.process_time()
 print(start)
 
 #TODO: check points are with in the trapezoid volume
+# https://math.stackexchange.com/questions/799783/slope-of-a-line-in-3d-coordinate-system
 #Plan of action : DO a clockwise rotation along x axis and
 # then a clockwise rotation along z axis.
 # Approximate Translation along y axis in negative direction
