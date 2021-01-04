@@ -2,6 +2,7 @@ import json
 import sys
 import time
 import csv
+#import pandas as pd
 from com import sim
 
 # from src import inverse_kinematics
@@ -41,10 +42,18 @@ for j in range(7):
     errorCodeLinks.append([])
     errorCodeLinks[j], iiwa7_handle_link[j] = sim.simxGetObjectHandle(clientID, list_of_links[j],
                                                                       sim.simx_opmode_blocking)
+"""
+targetAngles = pd.read_csv("configurations.csv")
 
-targetAngles1 = [90, 90, 170, -90, 90, 90, 0]  # angles for target position 1
+for i in range(0, 299694):
+
+"""
+
+#targetAngles1 = [90, 90, 170, -90, 90, 90, 0]  # angles for target position 1
+targetAngles1 = [15.183382, 14.610424, -168.4496, 118.6023, 44.11775, 37.81521, 148.3961]
 targetAngles2 = [-90, 90, 180, -90, 90, 90, 0]  # angles for target position 2
 targetAngles3 = [30,-45,60,75,-20,95,-80] # angles for target position 3
+
 # targetAngles4=[0,0,0,50,20,0.90]
 targetPositions1 = json.dumps(targetAngles1)  # converts the angle arrays into strings
 targetPositions2 = json.dumps(targetAngles2)
@@ -77,10 +86,4 @@ while time.time() - startTime < 12:  # while loop runs for the next 12 seconds, 
     time.sleep(0.010)
 pos_field = ["x", "y", "z"]
 euler_field = ["alpha", "beta", "gamma"]
-filename = "test_configuration.csv"
-with open(filename, 'w') as csvfile:
-    csvwriter = csv.writer(csvfile)
-    csvwriter.writerow(pos_field)
-    csvwriter.writerow(position)
-    csvwriter.writerow(euler_field)
-    csvwriter.writerow(eulerAngles)
+

@@ -25,16 +25,13 @@ import application.CSVtoArrayList;
 public class linsquare  extends  RoboticsAPIApplication {
 	private LBR lbr;
 
-	double[] startPoint = new double[]{
-			0.265,0.255,-2.94,2.07,0.77,0.66,2.59}; 
+	double[] startPoint = new double[]{0.265,0.255,-2.94,2.07,0.77,0.66,2.59};
 	//double[] startPoint = new double[]{
 			//Math.toRadians(10.19),Math.toRadians(115.39),Math.toRadians(78.25),Math.toRadians(118.62),Math.toRadians(26.33),Math.toRadians(99.93), Math.toRadians(-81.81)};
 
-	double[] secPoint = new double[]{
-			-0.456,0.6155,-2.5776,1.9417,};
+	double[] secondPoint = new double[]{-0.456,0.6155,-2.5776,1.9417,};
 
-	double[] thirdpoint = new double[]{
-			Math.toRadians(-2.91),Math.toRadians(59.59),Math.toRadians(98.03),Math.toRadians(46.57),Math.toRadians(-7.41),Math.toRadians(56.87), Math.toRadians(-108.39)};
+	double[] thirdPoint = new double[]{Math.toRadians(-2.91),Math.toRadians(59.59),Math.toRadians(98.03),Math.toRadians(46.57),Math.toRadians(-7.41),Math.toRadians(56.87), Math.toRadians(-108.39)};
 
 	
 	private final static String informationText=
@@ -55,13 +52,14 @@ public class linsquare  extends  RoboticsAPIApplication {
         {
             return;
         }
-        
-        ArrayList<String> Configurations = new ArrayList<String>();
+
+		float[] configurations = Arrays.copyOf(CSVtoArrayList.csvToFloatConverter(), 6 );
+        /* Deprecated code
+        //ArrayList<String> Configurations = new ArrayList<String>();
         //ArrayList<Float> Configurations = new ArrayList<Float>();
-        CSVtoArrayList.convert();
-        Configurations = CSVtoArrayList.Result;
-        String[] Configurations_flat = Configurations.toArray(new String[Configurations.size()]);
-        
+		//Configurations = CSVtoArrayList.covert();
+        //String[] configurationsFlat = configurations.toArray(new String[configurations.size()]);
+        */
         
         //Create an iterator to access the configurations      
         //Create a for loop to create a frame        
@@ -82,7 +80,6 @@ public class linsquare  extends  RoboticsAPIApplication {
 		//lbr.move(ptpHome());
 		
 		try {
-	
 			p1.setJointVelocityRel(0.25);
 			lbr.move(p1);
 			boolean result = getObserverManager().waitFor(null, 30, TimeUnit.SECONDS);
@@ -93,13 +90,10 @@ public class linsquare  extends  RoboticsAPIApplication {
 		
      // ADDED FOR LOOP for extracting ArrayList from CSVArrayList.Java and passing to SetX().SetY()...method
         LIN linTostep;
-                     
-       
-       
-        System.out.println("length of " + Configurations_flat.length+ "\n");
-        for( int i=0; i<Configurations_flat.length;i=i+7){
-			Frame step = new Frame(current).setX(Float.parseFloat(Configurations_flat[i])).setY(Float.parseFloat(Configurations_flat[i+1])).setZ(Float.parseFloat(Configurations_flat[i+2])).setAlphaRad(Float.parseFloat(Configurations_flat[i+3])).setBetaRad(Float.parseFloat(Configurations_flat[i+4])).setGammaRad(Float.parseFloat(Configurations_flat[i+5]));
-		    step.setRedundancyInformation(lbr, newRedundancyInformation.setE1((Float.parseFloat(Configurations_flat[i+6]))));
+		System.out.println("length of " + configurations.length+ "\n");
+		for( int i=0; i<configurations.length;i=i+7){
+			Frame step = new Frame(current).setX(configurations[i]).setY(configurations[i+1]).setZ(configurations[i+2]).setAlphaRad(configurations[i+3]).setBetaRad(configurations[i+4]).setGammaRad(configurations[i+5]);
+			step.setRedundancyInformation(lbr, newRedundancyInformation.setE1(configurations[i+6]));
 		    System.out.println("Address " + step.toString() + "\n");
 		   // linTostep.ptp(step);
 		    linTostep = lin(step);
