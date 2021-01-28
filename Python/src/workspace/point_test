@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Dec 29 12:30:43 2020
+
+@author: Sukreet
+"""
+#read the csv file and select points from the file
+#import csv
+
+# =============================================================================
+# with open('inner_boundary.csv', 'r', newline='') as csvfile:
+#     reader = csv.reader(csvfile)
+#     for row in reader:
+#         points = (row[0],row[1],row[2])
+#         print(points)
+# =============================================================================
+
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+
+fig = plt.figure()
+ax = plt.gca(projection="3d")
+
+
+
+
+x =[205.7017697,226.5057832]
+y =[293.7725724,392.3195247]
+z =[31.37606739,79.87816173]
+
+
+
+ax.scatter(x, y, z, c='r', s = 100)
+ax.plot(x,y,z, color='r')
+
+ax.set_xlabel('X Label')
+ax.set_ylabel('Y Label')
+ax.set_zlabel('Z Label')
+
+plt.show()
