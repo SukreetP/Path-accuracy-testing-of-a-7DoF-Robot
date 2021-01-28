@@ -11,7 +11,7 @@ Created on Sun Dec 13 10:23:14 2020
 Program to convert between Camera and robot(world) coordinate system.
 In this method, Homogenous transfomation matrix is function of distance between origin of robot and particular point in camera
 1.def camera_to_world() converts point in robot coordinates to camera cordinate system (point in camera cs is given)
-2. def world_to_camera() does just the reverse for a point
+2. def camera_to_point() does just the reverse for a point
 3. Camera needs to always looks at one particular point (done by experimental setup) in robot(for us Origin of robot), 
  so the value for unit vector in y direction is [0,1,0] in robot cs and [0,-1,0] in camera CS
 4. For orthonormal basis vector,  inverse of rotation matrix is same as it's transpose RR-1 = I 
