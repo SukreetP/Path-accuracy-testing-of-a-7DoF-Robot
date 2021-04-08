@@ -2,7 +2,7 @@ import math
 import numpy as np
 from numpy import linalg as LA
 
-# Convert euler angles to quaternion
+# Convert euler angles (in radians) to quaternion
 
 def euler_to_quaternion(roll, pitch, yaw):
 
@@ -13,14 +13,8 @@ def euler_to_quaternion(roll, pitch, yaw):
 
         return np.array([qx, qy, qz, qw])
         
-                  
-     
-# Example      
-q1 = (euler_to_quaternion(1,1,1))
-q2=  (euler_to_quaternion(1,1,1))  
-
-
-
+          
+ 
 # Calculate ||q1-q2||<d....Measure of similarity for  quaternion..Alternate is to use q1q2=1 ==> Similar orientation, here normal product of matrix is used
 
 def distance(Q1,Q2):
@@ -28,4 +22,4 @@ def distance(Q1,Q2):
    	 return dist
 
 
-print("The value for measure of similarity for quaternions:",distance(q1,q2))
+print("The value for measure of similarity for quaternions:",distance((euler_to_quaternion(1,1,1)) ,(euler_to_quaternion(1.5,1.5,1)) ))
