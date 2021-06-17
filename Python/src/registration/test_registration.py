@@ -29,16 +29,24 @@ def kabsch(A, B):
     t = -R @ centroid_A + centroid_B
 
     return R, t
-  #TODO: Make import work 
 
+#################################################################################################################################################################################################33    
+# TESTING WITH SYNTHETIC DATA  
 #from registration import registration
 
-    
-# Test with synthetic data 
-
-# Random rotation and translation
+# Randomized rotation and translation
 R = np.random.rand(3,3)
 t = np.random.rand(3,1)
+
+# Create Gaussian function as noise 
+mu, sigma = 0, 0.1 
+noise_rot = np.random.normal(mu, sigma, [3,3])
+noise_tra = np.random.normal(mu, sigma, [3,1])
+
+# Adding noise to rotation and translation
+Noisy_rotation= R + noise_rot
+Noisy_translation = t +noise_tra
+
 
 # make R a proper rotation matrix, force orthonormal
 U, S, Vt = np.linalg.svd(R)
@@ -67,18 +75,17 @@ rmse = np.sqrt(err/6)   # n = 6
 # print(B.T)
 # print("")
 
-print("Ground truth rotation")
-print(R.T)
+print("Ground truth rotation:\n",R.T);
+print("-----")
 
-print("Recovered rotation")
-print(ret_R.T)
-print("")
+print("Recovered rotation:\n",ret_R.T)
 
-print("Ground truth translation")
-print(t.T)
+print("-----")
 
-print("Recovered translation")
-print(ret_t.T)
-print("")
+print("Ground truth translation:\n",t.T)
+print("-----")
 
-print("RMSE:", rmse)
+print("Recovered translation:\n",ret_t.T)
+print("-----")
+
+print("RMSE:\n", rmse)
