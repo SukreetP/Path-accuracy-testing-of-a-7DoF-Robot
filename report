@@ -1,6 +1,0 @@
-
-30.12.2020
-TO DO:
-1. CSV to float/double conversion...Also CSV reader for lin motion and ptp seperate
-2. Generate points for each test case
-3. Java code for each test case (Joint limit, Backlash, Arm angle and Cartesian space:Ellipse maybe???)
