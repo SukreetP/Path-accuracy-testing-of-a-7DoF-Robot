@@ -51,7 +51,7 @@ def logtocsv(path):
     for i in range(len(SixDpos)):
         results.append(time_list2[i] + SixDpos[i])
 
-    with open(filepath + '.csv', 'w', newline='') as csvfile:
+    with open(path + '.csv', 'w', newline='') as csvfile:
         print("Created a file and writing the data")
         config_writer = csv.writer(csvfile, delimiter=',',
                                    quotechar='|', quoting=csv.QUOTE_MINIMAL)
@@ -59,7 +59,8 @@ def logtocsv(path):
         config_writer.writerows(results[1:])
         print("Finished writing")
 
+filepath = '/mnt/c/Users/Metallica/Documents/robotic_path_testing_project/Python/Data/experiment_2_07_2021' \
+           '/experiment_2_07_2021/arm_angle_robot/Recording_Arm_Angle_Test_'
 
-filepath = '/mnt/c/Users/Metallica/Documents/robotic_path_testing_project/Python/Data/experiment_8_07_2021' \
-           '/experiment_8_07_2021/robot/Recording_Backlash_Test_10'
-logtocsv(filepath)
+for i in range(3, 11):
+    logtocsv((filepath + str(i)))
