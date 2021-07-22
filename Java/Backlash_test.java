@@ -96,7 +96,7 @@ public class Backlash_test extends RoboticsAPIApplication {
             
 
             //arm angle
-            DataRecorder rec = new DataRecorder("Recording_Backlash_Test.log",600,TimeUnit.SECONDS,10);
+            DataRecorder rec = new DataRecorder("Recording_Backlash_Test_1.log",600,TimeUnit.SECONDS,10);
 
 
             rec.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
@@ -414,8 +414,180 @@ public class Backlash_test extends RoboticsAPIApplication {
 				e.printStackTrace();
 			}
         iiwa7.move(ptpHome());
-	
-	  //Logger Function
+// NEW POINTS 910 0 440
+        System.out.println("Point 29 \n");
+        iiwa7.move(ptp(0,1.370432529,0,-0.4005530633,0,-0.2001892652,0));
+        Frame P29 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+
+        System.out.println("Point 30 \n");
+        iiwa7.move(ptp(0,1.288576587,0,-0.31084314,0,-0.028448867,0));
+        Frame P30 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        // NEW POINT 910 0 444.77
+        System.out.println("Point 31 \n");
+        iiwa7.move(ptp(0,1.370432529,0,-0.4005530633,0,-0.2001892652,0));
+        Frame P31 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+
+        System.out.println("Point 32 \n");
+        iiwa7.move(ptp(0,1.287529389,0,-0.30072023,0,-0.017470746,0));
+        Frame P32 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        //NEW POINT 910 -110 340
+        System.out.println("Point 33 \n");
+        iiwa7.move(ptp(0,1.370432529,0,-0.4005530633,0,-0.2001892652,0));
+        Frame P33 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        System.out.println("Point 34 \n");
+        iiwa7.move(ptp(-0.139277274,1.426457598	0,-0.288677458,-0.772831793,0.200363798,0.762883416));
+        Frame P34 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        //NEW POINT 910 -180 340
+        System.out.println("Point 35 \n");
+        iiwa7.move(ptp(0,1.370432529,0,-0.4005530633,0,-0.2001892652,0));
+        Frame P35 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        System.out.println("Point 36 \n");
+        iiwa7.move(ptp(-0.225671072,1.570796327,0,0,-1.570796327,-0.225671072,1.570796327));
+        Frame P36 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+
+//NEW POINT 910  110 340
+        System.out.println("Point 37 \n");
+        iiwa7.move(ptp(0,1.370432529,0,-0.4005530633,0,-0.2001892652,0));
+        Frame P37 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        System.out.println("Point 38 \n");
+        iiwa7.move(ptp(0.139277274,1.426457598,0,-0.288677458,0.772831793,-0.200363798,-0.762883416));
+        Frame P38 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        //NEW POINT 910  180 340
+        System.out.println("Point 39 \n");
+        iiwa7.move(ptp(0,1.370432529,0,-0.4005530633,0,-0.2001892652,0));
+        Frame P39 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        System.out.println("Point 40 \n");
+        iiwa7.move(ptp(0.139277274,1.426457598,0,-0.288677458,0.772831793,-0.200363798,-0.762883416));
+        Frame P40 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+
+//NEW POINT 550 0 220
+        System.out.println("Point 41\n");
+        iiwa7.move(ptp(0,0.5585996084,0,-2.024389946,0,-1.012116433,0));
+        Frame P41 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        System.out.println("Point 42 \n");
+        iiwa7.move(ptp(0,0.859225591,0,-1.974840049,0,-1.263269313,0));
+        Frame P42 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        // NEW POINT 550 0 140
+        iiwa7.move(ptpHome());
+        System.out.println("Point 43 \n");
+        iiwa7.move(ptp(0,0.5585996084,0,-2.024389946,0,-1.012116433,0));
+        Frame P43 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());     iiwa7.move(ptpHome());
+        System.out.println("Point 44 \n");
+        iiwa7.move(ptp(0,1.066919772,0,-1.889318915,0,-1.38544236,0));
+        Frame P44 = iiwa7.getCurrentCartesianPosition(iiwa7.getFlange());
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            // TODO Automatisch generierter Erfassungsblock
+            e.printStackTrace();
+        }
+        iiwa7.move(ptpHome());
+        //Logger Function
             //getLogger().info("Show modal dialog and wait for user to confirm");
             //int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
             //if (isCancel == 1)
@@ -453,67 +625,5116 @@ public class Backlash_test extends RoboticsAPIApplication {
         rec.startRecording();
 
         iiwa7.move(ptpHome());
-
+        //SEGMENT 1
         iiwa7.move(ptp(P1));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P2));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P1));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 2
         iiwa7.move(ptp(P3));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P4));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P3));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
 
+        //SEGMENT 3
         iiwa7.move(ptp(P5));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P6));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P5));
-
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 4
         iiwa7.move(ptp(P7));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P8));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P7));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 5
         iiwa7.move(ptp(P9));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P10));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P9));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 6
         iiwa7.move(ptp(P11));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P12));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P11));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
 
+        //SEGMENT 7
         iiwa7.move(ptp(P13));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P14));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P13));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 8
         iiwa7.move(ptp(P15));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P16));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P15));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 9
         iiwa7.move(ptp(P17));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P18));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P17));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
 
+        //SEGMENT 10
         iiwa7.move(ptp(P19));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P20));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P19));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
 
+        //SEGMENT 11
         iiwa7.move(ptp(P21));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P22));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P21));
-
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 12
         iiwa7.move(ptp(P23));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P24));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P23));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 13
         iiwa7.move(ptp(P25));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P26));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P25));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 14
         iiwa7.move(ptp(P27));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P28));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
         iiwa7.move(lin(P27));
-
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+//NEW SEGMENTS
+        //SEGMENT 15
+        iiwa7.move(ptp(P29));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P30));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P29));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 16
+        iiwa7.move(ptp(P31));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P32));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P31));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 17
+        iiwa7.move(ptp(P33));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P34));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P33));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 18
+        iiwa7.move(ptp(P35));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P36));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P35));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 19
+        iiwa7.move(ptp(P37));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P38));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P37));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 20
+        iiwa7.move(ptp(P39));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P40));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P39));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 21
+        iiwa7.move(ptp(P41));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P42));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P41));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        //SEGMENT 22
+        iiwa7.move(ptp(P43));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P44));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
+        iiwa7.move(lin(P43));
+		try {
+    			Thread.sleep(500);
+    		} catch (InterruptedException e) {
+    			// TODO Automatisch generierter Erfassungsblock
+    			e.printStackTrace();
+    		}
 
         iiwa7.move(ptpHome());
         rec.stopRecording();
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec2 = new DataRecorder("Recording_Backlash_Test_2.log",600,TimeUnit.SECONDS,10);
+			rec2.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec2.enable();
+			rec2.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			rec2.stopRecording();
+			
+			
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec3 = new DataRecorder("Recording_Backlash_Test_3.log",600,TimeUnit.SECONDS,10);
+			rec3.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec3.enable();
+			rec3.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec3.stopRecording();
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec4 = new DataRecorder("Recording_Backlash_Test_4.log",600,TimeUnit.SECONDS,10);
+			rec4.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec4.enable();
+			rec4.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec4.stopRecording();	
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec5 = new DataRecorder("Recording_Backlash_Test_5.log",600,TimeUnit.SECONDS,10);
+			rec5.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec5.enable();
+			rec5.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec5.stopRecording();	
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec6 = new DataRecorder("Recording_Backlash_Test_6.log",600,TimeUnit.SECONDS,10);
+			rec6.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec6.enable();
+			rec6.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec6.stopRecording();	
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec7 = new DataRecorder("Recording_Backlash_Test_7.log",600,TimeUnit.SECONDS,10);
+			rec7.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec7.enable();
+			rec7.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec7.stopRecording();	
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec8 = new DataRecorder("Recording_Backlash_Test_8.log",600,TimeUnit.SECONDS,10);
+			rec8.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec8.enable();
+			rec8.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec8.stopRecording();	
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec9 = new DataRecorder("Recording_Backlash_Test_9.log",600,TimeUnit.SECONDS,10);
+			rec9.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec9.enable();
+			rec9.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec9.stopRecording();	
+		
+	//ITERATE CODE
+			// Dialog
+			getLogger().info("Show modal dialog and wait for user to confirm");
+			int isCancel = getApplicationUI().displayModalDialog(ApplicationDialogType.QUESTION, informationText, "OK", "Cancel");
+			if (isCancel == 1)
+			{
+			        return;
+			}
+
+			// DataRecorder Object creation
+
+			DataRecorder rec10 = new DataRecorder("Recording_Backlash_Test_10.log",600,TimeUnit.SECONDS,10);
+			rec10.addCurrentJointPosition(iiwa7, AngleUnit.Degree);
+			rec10.enable();
+			rec10.startRecording();
+			
+			iiwa7.move(ptpHome());
+			
+			
+			//SEGMENT 1
+			iiwa7.move(ptp(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P2));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P1));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 2
+			iiwa7.move(ptp(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P4));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P3));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 3
+			iiwa7.move(ptp(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P6));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P5));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 4
+			iiwa7.move(ptp(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P8));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P7));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 5
+			iiwa7.move(ptp(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P10));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P9));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 6
+			iiwa7.move(ptp(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P12));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P11));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 7
+			iiwa7.move(ptp(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P14));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P13));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 8
+			iiwa7.move(ptp(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P16));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P15));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 9
+			iiwa7.move(ptp(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P18));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P17));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 10
+			iiwa7.move(ptp(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P20));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P19));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+
+			//SEGMENT 11
+			iiwa7.move(ptp(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P22));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P21));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 12
+			iiwa7.move(ptp(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P24));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P23));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 13
+			iiwa7.move(ptp(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P26));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P25));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 14
+			iiwa7.move(ptp(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P28));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P27));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+	//NEW SEGMENTS
+			//SEGMENT 15
+			iiwa7.move(ptp(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P30));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P29));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 16
+			iiwa7.move(ptp(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P32));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P31));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 17
+			iiwa7.move(ptp(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P34));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P33));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 18
+			iiwa7.move(ptp(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P36));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P35));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 19
+			iiwa7.move(ptp(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P38));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P37));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 20
+			iiwa7.move(ptp(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P40));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P39));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 21
+			iiwa7.move(ptp(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P42));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P41));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			//SEGMENT 22
+			iiwa7.move(ptp(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P44));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			iiwa7.move(lin(P43));
+			try {
+					Thread.sleep(500);
+				} catch (InterruptedException e) {
+					// TODO Automatisch generierter Erfassungsblock
+					e.printStackTrace();
+				}
+			
+			iiwa7.move(ptpHome());
+			
+			rec10.stopRecording();
+	
+		
         }
     }
