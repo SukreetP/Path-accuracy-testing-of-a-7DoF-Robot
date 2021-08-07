@@ -57,10 +57,12 @@ def logtocsv(path):
                                    quotechar='|', quoting=csv.QUOTE_MINIMAL)
         config_writer.writerows([["Time_in_sec", "X", "Y", "Z", "Alpha", "Beta", "Gamma"]])
         config_writer.writerows(results[1:])
-        print("Finished writing")
+    print("Finished writing")
+
 
 filepath = '/mnt/c/Users/Metallica/Documents/robotic_path_testing_project/Python/Data/experiment_2_07_2021' \
-           '/experiment_2_07_2021/arm_angle_robot/Recording_Arm_Angle_Test_'
+           '/experiment_2_07_2021/arm_angle_robot/'
+filepath = '/mnt/c/Users/Metallica/Downloads/23_July/robot log/Recording_sensor_registration_'
 
-for i in range(3, 11):
+for i in range(1, 3):
     logtocsv((filepath + str(i)))
