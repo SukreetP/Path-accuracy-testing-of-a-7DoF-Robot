@@ -4,7 +4,7 @@ import time
 import csv
 #import pandas as pd
 from com import sim
-
+## TEST
 # from src import inverse_kinematics
 
 sim.simxFinish(-1)  # just in case, close all opened connections
