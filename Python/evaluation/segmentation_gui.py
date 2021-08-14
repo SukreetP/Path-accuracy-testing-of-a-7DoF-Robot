@@ -15,7 +15,7 @@ from scipy.io import loadmat, wavfile
 import pyqtgraph as pg
 import pandas as pd
 from scipy import signal
-import utils
+import evaluation.utils as utils
 
 
 class Ui_MainWindow(object):
@@ -180,17 +180,6 @@ class Ui_MainWindow(object):
         self.time_camera = self.ufo['Time (Seconds)'].to_numpy()
         self.time = np.linspace(0, self.ufo['Time_in_sec'].dropna().__len__() / 100,
                                 num=self.ufo['Time_in_sec'].dropna().__len__())
-
-    def readData(self):
-        self.mat_dict = loadmat(self.filename)
-        self.audio = np.asarray((self.mat_dict['audio']).flatten())
-        # print(self.audio)
-        self.taudio = np.asarray((self.mat_dict['taudio']).flatten())
-        # print(self.taudio.shape)
-        self.force = np.asarray((self.mat_dict['force']).flatten())
-        # print(self.force.shape)
-        self.tforce = np.asarray((self.mat_dict['tforce']).flatten())
-        # print(self.tforce.shape)
 
     def saveData(self):
 
