@@ -1,1 +1,1 @@
-Please click file -> load -> select you file -> click file -> click -> plot.
+Please click file -> load -> select you file -> OK -> click again to plot (file -> click -> plot). And if you want to plot next set you have to close and start the gui again because the plot is not refreshed automatically.
