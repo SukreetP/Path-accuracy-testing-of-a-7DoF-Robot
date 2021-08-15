@@ -93,8 +93,8 @@ class Ui_MainWindow(object):
         self.filename = ''
         self.mat_dict = ''
         self.pushButton.clicked.connect(self.saveData)
-        self.actionOpen.triggered.connect(self.plotMat)
-        self.csv_file_name = self.actionLoad.triggered.connect(self.getFile)
+        self.actionOpen.triggered.connect(self.getFile)
+        #self.csv_file_name = self.actionLoad.triggered.connect(self.getFile)
         # self.comboBox.currentIndexChanged['QString'].connect(self.Update)
         # self.classLabels = ['Main task', 'Secondary Puncture', 'Cavity', 'Artifact']
         # self.comboBox.addItems(self.classLabels)
@@ -161,6 +161,7 @@ class Ui_MainWindow(object):
         self.csvfilename = QFileDialog.getOpenFileName(filter="csv (*.csv)")[0]
         print("File :", self.csvfilename.format())
         self.csvreadData()
+        self.plotMat()
 
     def csvreadData(self):
         self.ufo = pd.read_csv(self.csvfilename, encoding='utf-8')
@@ -177,7 +178,9 @@ class Ui_MainWindow(object):
         self.a_camera = self.ufo['A'].to_numpy()
         self.b_camera = self.ufo['B'].to_numpy()
         self.g_camera = self.ufo['C'].to_numpy()
-        self.time_camera = self.ufo['Time (Seconds)'].to_numpy()
+        #self.time_camera = self.ufo['Time (Seconds)'].to_numpy()
+        self.time_camera = np.linspace(0, self.ufo['Time (Seconds)'].dropna().__len__()/120,
+                                       num =self.ufo['Time (Seconds)'].dropna().__len__())
         self.time = np.linspace(0, self.ufo['Time_in_sec'].dropna().__len__() / 100,
                                 num=self.ufo['Time_in_sec'].dropna().__len__())
 
