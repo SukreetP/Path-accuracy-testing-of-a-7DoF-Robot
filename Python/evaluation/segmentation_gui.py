@@ -171,13 +171,14 @@ class Ui_MainWindow(object):
         self.a_robot = self.ufo['Alpha'].dropna().to_numpy()
         self.b_robot = self.ufo['Beta'].dropna().to_numpy()
         self.g_robot = self.ufo['Gamma'].dropna().to_numpy()
-
-        self.x_camera = self.ufo['X_s'].to_numpy()
-        self.y_camera = self.ufo['Y_s'].to_numpy()
-        self.z_camera = self.ufo['Z_s'].to_numpy()
-        self.a_camera = self.ufo['A'].to_numpy()
-        self.b_camera = self.ufo['B'].to_numpy()
-        self.g_camera = self.ufo['C'].to_numpy()
+        
+        
+        self.x_camera = self.ufo['X_s'].dropna().to_numpy()
+        self.y_camera = self.ufo['Y_s'].dropna().to_numpy()
+        self.z_camera = self.ufo['Z_s'].dropna().to_numpy()
+        self.a_camera = self.ufo['A'].dropna().to_numpy()
+        self.b_camera = self.ufo['B'].dropna().to_numpy()
+        self.g_camera = self.ufo['C'].dropna().to_numpy()
         #self.time_camera = self.ufo['Time (Seconds)'].to_numpy()
         self.time_camera = np.linspace(0, self.ufo['Time (Seconds)'].dropna().__len__()/120,
                                        num =self.ufo['Time (Seconds)'].dropna().__len__())
