@@ -180,10 +180,10 @@ class Ui_MainWindow(object):
         self.b_camera = self.ufo['B'].dropna().to_numpy()
         self.g_camera = self.ufo['C'].dropna().to_numpy()
         #self.time_camera = self.ufo['Time (Seconds)'].to_numpy()
-        self.time_camera = np.linspace(0, self.ufo['Time (Seconds)'].dropna().__len__()/120,
-                                       num =self.ufo['Time (Seconds)'].dropna().__len__())
-        self.time = np.linspace(0, self.ufo['Time_in_sec'].dropna().__len__() / 100,
-                                num=self.ufo['Time_in_sec'].dropna().__len__())
+        self.time_camera = np.linspace(0, self.ufo['X_s'].dropna().__len__()/120,
+                                       num =self.ufo['X_s'].dropna().__len__())
+        self.time = np.linspace(0, self.ufo['X'].dropna().__len__() / 100,
+                                num=self.ufo['X'].dropna().__len__())
 
     def saveData(self):
 
