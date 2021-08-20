@@ -44,7 +44,7 @@ for n in np.arange(260,800,100):
             y.append(n * np.sin(phi) * (np.sin(theta_2)))
             z.append(n * np.cos(phi))
             euler = tf.rot2euler(
-                tf.lookat(np.array([x[-1], y[-1], z[-1]]), np.array([2800, 0, 1000]), np.array([0, 1, 0])))
+                tf.lookat(np.array([x[-1], y[-1], z[-1]]), np.array([2800, 0, 1000]), np.array([0, 0, 1])))
             alpha.append(euler[0])
             beta.append(euler[1])
             gamma.append(euler[2])
