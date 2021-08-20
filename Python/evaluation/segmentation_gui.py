@@ -219,7 +219,7 @@ class Ui_MainWindow(object):
         for i, j in zip(robot_list, camera_list):
             list_euc.append(np.linalg.norm(np.array(i) - np.array(j)))
             # print(i,j)
-        print("Euclidean distance : Max =", max(list_euc), "Mean =", np.mean(list_euc))
+        print("Euclidean distance : Max =", max(list_euc), "Mean =", np.mean(list_euc),'Median =',np.median(list_euc), 'Std =',np.array(list_euc).std())
 
         alpha = self.a_robot[self.robot_index[0]:self.robot_index[1]]
         beta  = self.b_robot[self.robot_index[0]:self.robot_index[1]]
@@ -235,7 +235,7 @@ class Ui_MainWindow(object):
             R_s = np.asmatrix(R_sen[i]) * utils.rotY(-np.pi / 2)
             ori_error.append(utils.orientation_error(R_r.transpose() * R_s))
 
-        print('Orientation Error: Max =', np.array(ori_error).max(), 'Mean =', np.array(ori_error).mean(), 'Min =', np.array(ori_error).min())
+        print('Orientation Error: Max =', np.array(ori_error).max(), 'Mean =', np.array(ori_error).mean(), 'Min =', np.array(ori_error).min(), 'Std =', np.array(ori_error).std())
         # samplerate = 16000
         # audio_integer = []
         # for a in self.audio:
