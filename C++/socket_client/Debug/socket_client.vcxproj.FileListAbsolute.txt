@@ -1,0 +1,2 @@
+C:\Users\tanya\source\repos\socket_client\Debug\socket_client.exe
+C:\Users\tanya\source\repos\socket_client\Debug\socket_client.pdb

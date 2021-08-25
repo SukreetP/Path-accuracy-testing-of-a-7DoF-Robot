@@ -1,0 +1,5 @@
+﻿  main.cpp
+  socket_server.cpp
+  Generating Code...
+socket_server.obj : error LNK2005: "char __cdecl udp_server(void)" (?udp_server@@YADXZ) already defined in main.obj
+C:\Users\tanya\source\repos\socket_server\Debug\socket_server.exe : fatal error LNK1169: one or more multiply defined symbols found
