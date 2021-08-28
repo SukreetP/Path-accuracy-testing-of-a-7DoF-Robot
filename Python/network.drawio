@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2021-08-28T14:12:44.240Z" agent="5.0 (Windows)" etag="CLpSX8rLOJ32hVTOgB1E" version="15.0.2" type="github">
+<mxfile host="app.diagrams.net" modified="2021-08-28T14:13:29.551Z" agent="5.0 (Windows)" etag="V_fO0XycE7-ypWZuQbI_" version="15.0.2" type="github">
   <diagram name="Page-1" id="5f0bae14-7c28-e335-631c-24af17079c00">
     <mxGraphModel dx="782" dy="432" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
       <root>
@@ -22,9 +22,6 @@
         <mxCell id="39150e848f15840c-7" value="" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" parent="1" vertex="1">
           <mxGeometry x="770" y="85" width="70" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="39150e848f15840c-8" value="«Client &amp;amp;Server component»" style="html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=center;" parent="1" vertex="1">
-          <mxGeometry x="410" y="470" width="180" height="50" as="geometry" />
-        </mxCell>
         <mxCell id="39150e848f15840c-10" value="" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" parent="1" vertex="1">
           <mxGeometry x="530" y="425" width="80" height="35" as="geometry" />
         </mxCell>
@@ -43,11 +40,14 @@
         <mxCell id="NO4y86mtD5199hnLtMtJ-7" value="UDP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
           <mxGeometry x="700" y="290" width="40" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="NO4y86mtD5199hnLtMtJ-13" value="«Server component»" style="html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=center;" parent="1" vertex="1">
-          <mxGeometry x="620" y="110" width="140" height="50" as="geometry" />
-        </mxCell>
         <mxCell id="nxb_JsFRtRGarCueA_1g-1" value="«Client component»" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
           <mxGeometry x="250" y="140" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="KEWR2rtxjwrFY7KttHoe-1" value="«Server component»" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="125" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="KEWR2rtxjwrFY7KttHoe-2" value="«Client &amp;amp;Server component»" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="500" width="180" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
